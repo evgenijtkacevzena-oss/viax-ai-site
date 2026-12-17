@@ -3,65 +3,169 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d1b">
-  <meta name="description" content="VIAX AI в Telegram: ИИ-чат, генерация изображений и поиск музыки. Команды и ссылки на сообщество.">
-  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="VIAX AI — твой цифровой помощник в Telegram. Общение, генерация изображений и музыка.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="VIAX ИИ — ИИ-помощник в Telegram">
-  <meta property="og:description" content="Общайся с VIAX AI, создавай изображения и ищи музыку прямо в Telegram.">
+  <meta property="og:title" content="VIAX — интеллект без границ">
+  <meta property="og:description" content="Твой цифровой помощник. Всегда на связи.">
   <meta property="og:url" content="https://viax-ai-site.onrender.com/">
-  <title>VIAX ИИ — твой ИИ в Telegram</title>
+  <title>VIAX — интеллект без границ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{color-scheme:dark;--bg:#080d1b;--panel:#111a30;--muted:#a9b5d0;--blue:#69a7ff;--violet:#a78bfa}
-    *{box-sizing:border-box}html{min-height:100%}
-    body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f5f7ff;background:radial-gradient(ellipse at 18% 12%,#182c55 0,transparent 38%),radial-gradient(ellipse at 85% 78%,#281b50 0,transparent 34%),var(--bg);display:grid;place-items:center;padding:28px}
-    .wrap{width:min(100%,760px);text-align:center}
-    .orb{width:76px;height:76px;margin:0 auto 22px;border-radius:24px;display:grid;place-items:center;font-size:30px;font-weight:900;background:linear-gradient(135deg,#398bff,#9165f5);box-shadow:0 12px 50px #477fff55}
-    .eyebrow{color:#9dbcf5;text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:800}
-    h1{font-size:clamp(42px,8vw,72px);line-height:1;margin:14px 0;background:linear-gradient(100deg,#fff 20%,#9fc5ff 58%,#c4a6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .lead{max-width:530px;margin:0 auto 34px;color:var(--muted);font-size:17px;line-height:1.65}
-    .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left}
-    .link{min-height:104px;padding:20px;border:1px solid #ffffff18;border-radius:20px;background:linear-gradient(145deg,#17233dce,#10172bdf);color:inherit;text-decoration:none;display:flex;align-items:center;gap:15px;transition:transform .2s,border-color .2s,background .2s}
-    .link:hover{transform:translateY(-3px);border-color:#7baeff88;background:#1a2948}
-    .link:focus-visible{outline:3px solid #91baff;outline-offset:4px}
-    .ico{flex:0 0 46px;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:#397fe52b;font-size:22px}
-    .name{display:block;font-weight:750;font-size:16px}.desc{display:block;color:var(--muted);font-size:13px;margin-top:5px}
-    .commands{margin:34px auto 0;padding:24px;border:1px solid #ffffff18;border-radius:20px;background:#111a30aa;text-align:left}
-    .commands h2{margin:0 0 8px;font-size:21px}.commands p{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.55}
-    .command-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    .command{padding:12px 14px;border-radius:12px;background:#ffffff09;border:1px solid #ffffff12}
-    .command code{color:#a9caff;font-size:14px;font-weight:750}.command span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
-    .commands .note{margin:16px 0 0;font-size:12px}
-    footer{margin-top:30px;color:#7786a6;font-size:12px}
-    @media(max-width:540px){body{padding:22px}.links,.command-grid{grid-template-columns:1fr}.link{min-height:88px}.lead{font-size:15px}.commands{padding:18px}}
+    :root{color-scheme:dark;--bg:#080808;--panel:#111;--line:#ffffff18;--muted:#929292;--white:#f5f5f2;--accent:#d7d7d2}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px;background:var(--bg)}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",Arial,sans-serif;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    button,a{-webkit-tap-highlight-color:transparent}
+    ::selection{background:#eee;color:#080808}
+    .noise{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+    .topbar{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;border-bottom:1px solid #ffffff12;position:absolute;z-index:10;top:0;left:0;width:100%;background:#08080855;backdrop-filter:blur(16px)}
+    .brand{font:700 25px "Space Grotesk",sans-serif;letter-spacing:.16em}
+    .brand span{color:#777}
+    .nav{display:flex;align-items:center;gap:34px;color:#b6b6b6;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+    .nav a{transition:color .25s}.nav a:hover{color:#fff}
+    .nav-cta{border:1px solid #ffffff55;padding:12px 18px;color:#fff!important}
+    .hero{min-height:790px;height:min(100vh,920px);position:relative;display:flex;align-items:flex-end;padding:0 9vw 105px;isolation:isolate;overflow:hidden}
+    .hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#050505 2%,#050505d9 35%,#05050540 75%),linear-gradient(0deg,#080808 0%,transparent 48%),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=85") center 48%/cover;transform:scale(1.04);animation:heroZoom 18s ease-out both}
+    .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 45%,#fff0 70%,#fff08 100%);opacity:.2}
+    .hero-content{max-width:850px;animation:rise .9s .12s both}
+    .kicker{display:flex;align-items:center;gap:13px;color:#aaa;font-size:11px;letter-spacing:.28em;text-transform:uppercase;margin-bottom:27px}
+    .kicker:before{content:"";width:34px;height:1px;background:#ddd}
+    h1{font:600 clamp(62px,10.5vw,142px)/.86 "Space Grotesk",sans-serif;letter-spacing:-.085em;margin:0;text-transform:uppercase}
+    h1 span{display:block;color:#777}
+    .hero-copy{max-width:450px;color:#b0b0b0;line-height:1.75;font-size:15px;margin:32px 0}
+    .actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:54px;padding:0 23px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:transform .3s,background .3s,border-color .3s}
+    .btn:hover{transform:translateY(-3px)}
+    .btn-primary{background:#f0f0eb;color:#090909}.btn-primary:hover{background:#fff}
+    .btn-ghost{border:1px solid #ffffff55;color:#eee}.btn-ghost:hover{border-color:#fff;background:#ffffff10}
+    .arrow{font-size:17px}
+    .hero-index{position:absolute;right:6vw;bottom:110px;color:#888;font:12px "Space Grotesk";letter-spacing:.18em;writing-mode:vertical-rl}
+    .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;white-space:nowrap;color:#888;font:11px "Space Grotesk";letter-spacing:.25em;text-transform:uppercase}
+    .ticker-track{display:inline-block;animation:marquee 28s linear infinite}
+    .ticker b{color:#eee;font-weight:500;margin:0 28px}
+    .section{padding:120px 9vw}
+    .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:52px}
+    .eyebrow{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#888;margin-bottom:18px}
+    h2{font:500 clamp(38px,6vw,76px)/.98 "Space Grotesk",sans-serif;letter-spacing:-.065em;margin:0;text-transform:uppercase}
+    .section-intro{max-width:330px;color:#888;font-size:14px;line-height:1.75;margin:0}
+    .feature-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+    .feature{min-height:390px;position:relative;overflow:hidden;background:#151515;border:1px solid var(--line);display:flex;align-items:flex-end;padding:34px;isolation:isolate}
+    .feature:before{content:"";position:absolute;inset:0;z-index:-2;background-position:center;background-size:cover;filter:grayscale(1);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}
+    .feature:hover:before{transform:scale(1.06);filter:grayscale(.4)}
+    .feature:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#050505ed,transparent 75%)}
+    .feature-one:before{background-image:url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=85")}
+    .feature-two:before{background-image:url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85")}
+    .feature-tag{position:absolute;top:25px;left:28px;border:1px solid #ffffff66;padding:8px 11px;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+    .feature h3{font:500 clamp(30px,4vw,48px)/.98 "Space Grotesk";letter-spacing:-.05em;text-transform:uppercase;margin:0 0 12px}
+    .feature p{color:#bbb;font-size:13px;line-height:1.6;margin:0;max-width:340px}
+    .feature-link{position:absolute;right:28px;bottom:30px;width:42px;height:42px;border:1px solid #ffffff70;display:grid;place-items:center;font-size:19px;transition:background .3s,color .3s}
+    .feature-link:hover{background:#fff;color:#080808}
+    .commands{background:#101010;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .command-list{border-top:1px solid #ffffff25}
+    .command-row{display:grid;grid-template-columns:180px 1fr 30px;align-items:center;gap:20px;padding:23px 4px;border-bottom:1px solid #ffffff20;transition:padding .3s}
+    .command-row:hover{padding-left:12px}
+    .command-row code{font:600 16px "Space Grotesk";color:#eee}
+    .command-row span{color:#888;font-size:13px}
+    .command-row i{font-style:normal;color:#777;text-align:right}
+    .bottom-cta{padding:130px 9vw;text-align:center;position:relative;overflow:hidden}
+    .bottom-cta:before{content:"VIAX";position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);font:700 29vw/.8 "Space Grotesk";letter-spacing:-.1em;color:#ffffff06;pointer-events:none}
+    .bottom-cta h2{position:relative;font-size:clamp(44px,8vw,100px);margin-bottom:28px}
+    .bottom-cta p{position:relative;color:#999;font-size:14px;margin:0 auto 30px;max-width:430px;line-height:1.7}
+    footer{padding:28px 9vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:#777;font-size:11px;letter-spacing:.08em}
+    footer a{color:#bbb}footer a:hover{color:#fff}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}
+    .page-transition{position:fixed;inset:0;background:#eee;z-index:99;transform:scaleY(0);transform-origin:top;pointer-events:none;animation:pageIn .8s cubic-bezier(.76,0,.24,1) .05s both}
+    @keyframes pageIn{0%{transform:scaleY(1);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(0);transform-origin:bottom}}
+    @keyframes rise{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:none}}
+    @keyframes heroZoom{from{transform:scale(1.13)}to{transform:scale(1.04)}}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+    @media(max-width:700px){.topbar{height:68px;padding:0 6vw}.nav{gap:16px}.nav a:not(.nav-cta){display:none}.nav-cta{padding:10px 12px}.hero{min-height:730px;height:88svh;padding:0 7vw 85px}.hero:before{background-position:58% center;background-image:linear-gradient(90deg,#050505c9,#05050565),linear-gradient(0deg,#080808,transparent 65%),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=80")}.hero-index{right:5vw;bottom:85px}.section{padding:85px 7vw}.section-head{display:block;margin-bottom:32px}.section-intro{margin-top:22px}.feature-grid{grid-template-columns:1fr}.feature{min-height:360px}.command-row{grid-template-columns:125px 1fr 16px;gap:12px;padding:19px 0}.command-row code{font-size:14px}.command-row span{font-size:12px}.bottom-cta{padding:100px 7vw}footer{padding:25px 7vw;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="orb" aria-hidden="true">V</div>
-    <div class="eyebrow">твой цифровой помощник</div>
-    <h1>VIAX ИИ</h1>
-    <p class="lead">Искусственный интеллект всегда под рукой. Общайся с ботом, следи за обновлениями и присоединяйся к нашему сообществу.</p>
-    <nav class="links" aria-label="Ссылки VIAX">
-      <a class="link" href="https://t.me/ViaxSmartBot" target="_blank" rel="noopener noreferrer"><span class="ico">✦</span><span><span class="name">Запустить ИИ</span><span class="desc">Перейти в Telegram-бота</span></span></a>
-      <a class="link" href="https://t.me/axeevyax" target="_blank" rel="noopener noreferrer"><span class="ico">◉</span><span><span class="name">Telegram-канал</span><span class="desc">Новости и обновления</span></span></a>
-      <a class="link" href="https://t.me/+gcKt5eAr7Go4MWVi" target="_blank" rel="noopener noreferrer"><span class="ico">☷</span><span><span class="name">Наш чат</span><span class="desc">Общение и комьюнити</span></span></a>
-      <a class="link" href="https://t.me/axevyax" target="_blank" rel="noopener noreferrer"><span class="ico">➜</span><span><span class="name">Связаться</span><span class="desc">Личный Telegram</span></span></a>
+  <div class="page-transition" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="VIAX — главная">V<span>/</span>AX</a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#about">О проекте</a><a href="#commands">Возможности</a><a class="nav-cta" href="https://t.me/ViaxSmartBot" target="_blank" rel="noopener noreferrer">Открыть VIAX ↗</a>
     </nav>
-    <section class="commands" aria-labelledby="commands-title" id="commands">
-      <h2 id="commands-title">Команды VIAX AI</h2>
-      <p>Открой бота в Telegram и отправь одну из команд. Для обычного общения просто напиши сообщение.</p>
-      <div class="command-grid">
-        <div class="command"><code>/start</code><span>Запустить бота и показать подсказку</span></div>
-        <div class="command"><code>/reset</code><span>Очистить историю своего диалога</span></div>
-        <div class="command"><code>/stats</code><span>Посмотреть статистику текущего запуска</span></div>
-        <div class="command"><code>/owner</code><span>Сводка владельца; доступна только владельцу</span></div>
-        <div class="command"><code>/image описание</code><span>Создать изображение по текстовому запросу</span></div>
-        <div class="command"><code>/music запрос</code><span>Найти треки и доступные превью</span></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="kicker">Твой цифровой помощник / 2026</div>
+        <h1>Think<br><span>beyond.</span></h1>
+        <p class="hero-copy">VIAX — искусственный интеллект, который всегда рядом. Общайся, создавай изображения и находи музыку. Всё в одном месте, прямо в Telegram.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://t.me/ViaxSmartBot" target="_blank" rel="noopener noreferrer">Запустить ИИ <span class="arrow">↗</span></a>
+          <a class="btn btn-ghost" href="#about">Исследовать <span class="arrow">↓</span></a>
+        </div>
       </div>
-      <p class="note">История чата и статистика пока хранятся в оперативной памяти и сбрасываются при перезапуске бота.</p>
+      <div class="hero-index">VIAX DIGITAL EXPERIENCE — 001</div>
     </section>
-    <footer>© 2026 VIAX ИИ · Сделано с ✦</footer>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track">INTELLIGENCE <b>✳</b> CREATIVITY <b>✳</b> MUSIC <b>✳</b> YOUR DIGITAL SPACE <b>✳</b> INTELLIGENCE <b>✳</b> CREATIVITY <b>✳</b> MUSIC <b>✳</b> YOUR DIGITAL SPACE <b>✳</b></div></div>
+    <section class="section" id="about">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">01 / Что внутри</div><h2>One space.<br>More power.</h2></div>
+        <p class="section-intro">Никакого лишнего шума. Только нужные инструменты, быстрый доступ и пространство для твоих идей.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature feature-one reveal">
+          <span class="feature-tag">01 / AI assistant</span>
+          <div><h3>Умный диалог</h3><p>Задавай вопросы, обсуждай идеи и получай помощь в повседневных задачах.</p></div>
+          <a class="feature-link" href="https://t.me/ViaxSmartBot" target="_blank" rel="noopener noreferrer" aria-label="Открыть AI-бота">↗</a>
+        </article>
+        <article class="feature feature-two reveal">
+          <span class="feature-tag">02 / Create</span>
+          <div><h3>Создавай<br>своё</h3><p>Генерация изображений и поиск музыки по запросу.</p></div>
+          <a class="feature-link" href="https://t.me/ViaxSmartBot" target="_blank" rel="noopener noreferrer" aria-label="Перейти к созданию">↗</a>
+        </article>
+      </div>
+    </section>
+    <section class="section commands" id="commands">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">02 / Быстрый старт</div><h2>Команды<br>VIAX AI.</h2></div>
+        <p class="section-intro">Открой Telegram-бота и отправь команду. Для обычного общения просто напиши сообщение.</p>
+      </div>
+      <div class="command-list reveal">
+        <div class="command-row"><code>/start</code><span>Запустить бота и открыть подсказку</span><i>↗</i></div>
+        <div class="command-row"><code>/reset</code><span>Очистить историю своего диалога</span><i>↗</i></div>
+        <div class="command-row"><code>/stats</code><span>Посмотреть статистику текущего запуска</span><i>↗</i></div>
+        <div class="command-row"><code>/owner</code><span>Сводка владельца — только для владельца</span><i>↗</i></div>
+        <div class="command-row"><code>/image описание</code><span>Создать изображение по текстовому запросу</span><i>↗</i></div>
+        <div class="command-row"><code>/music запрос</code><span>Найти треки и доступные превью</span><i>↗</i></div>
+      </div>
+    </section>
+    <section class="bottom-cta reveal">
+      <div class="eyebrow">03 / Твой следующий шаг</div>
+      <h2>Enter the<br>VIAX world.</h2>
+      <p>Один клик — и твой ИИ уже в Telegram. Присоединяйся к сообществу и будь на связи.</p>
+      <div class="actions" style="justify-content:center">
+        <a class="btn btn-primary" href="https://t.me/ViaxSmartBot" target="_blank" rel="noopener noreferrer">Запустить VIAX <span class="arrow">↗</span></a>
+        <a class="btn btn-ghost" href="https://t.me/axeevyax" target="_blank" rel="noopener noreferrer">Telegram-канал <span class="arrow">↗</span></a>
+      </div>
+    </section>
   </main>
+  <footer><span>© 2026 VIAX / DIGITAL INTELLIGENCE</span><span><a href="https://t.me/+gcKt5eAr7Go4MWVi" target="_blank" rel="noopener noreferrer">COMMUNITY</a>　·　<a href="https://t.me/axevyax" target="_blank" rel="noopener noreferrer">CONTACT</a></span></footer>
+  <script>
+    (() => {
+      const items = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+        }), { threshold: 0.12 });
+        items.forEach(item => observer.observe(item));
+      } else items.forEach(item => item.classList.add('visible'));
+      document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) { event.preventDefault(); target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+      }));
+    })();
+  </script>
 </body>
 </html>
