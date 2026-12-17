@@ -4,7 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080d1b">
-  <meta name="description" content="VIAX ИИ — искусственный интеллект в Telegram. Переходи в бота, канал и сообщество.">
+  <meta name="description" content="VIAX AI в Telegram: ИИ-чат, генерация изображений и поиск музыки. Команды и ссылки на сообщество.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VIAX ИИ — ИИ-помощник в Telegram">
+  <meta property="og:description" content="Общайся с VIAX AI, создавай изображения и ищи музыку прямо в Telegram.">
+  <meta property="og:url" content="https://viax-ai-site.onrender.com/">
   <title>VIAX ИИ — твой ИИ в Telegram</title>
   <style>
     :root{color-scheme:dark;--bg:#080d1b;--panel:#111a30;--muted:#a9b5d0;--blue:#69a7ff;--violet:#a78bfa}
@@ -21,8 +26,14 @@
     .link:focus-visible{outline:3px solid #91baff;outline-offset:4px}
     .ico{flex:0 0 46px;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:#397fe52b;font-size:22px}
     .name{display:block;font-weight:750;font-size:16px}.desc{display:block;color:var(--muted);font-size:13px;margin-top:5px}
+    .commands{margin:34px auto 0;padding:24px;border:1px solid #ffffff18;border-radius:20px;background:#111a30aa;text-align:left}
+    .commands h2{margin:0 0 8px;font-size:21px}.commands p{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.55}
+    .command-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .command{padding:12px 14px;border-radius:12px;background:#ffffff09;border:1px solid #ffffff12}
+    .command code{color:#a9caff;font-size:14px;font-weight:750}.command span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+    .commands .note{margin:16px 0 0;font-size:12px}
     footer{margin-top:30px;color:#7786a6;font-size:12px}
-    @media(max-width:540px){body{padding:22px}.links{grid-template-columns:1fr}.link{min-height:88px}.lead{font-size:15px}}
+    @media(max-width:540px){body{padding:22px}.links,.command-grid{grid-template-columns:1fr}.link{min-height:88px}.lead{font-size:15px}.commands{padding:18px}}
   </style>
 </head>
 <body>
@@ -37,6 +48,19 @@
       <a class="link" href="https://t.me/+gcKt5eAr7Go4MWVi" target="_blank" rel="noopener noreferrer"><span class="ico">☷</span><span><span class="name">Наш чат</span><span class="desc">Общение и комьюнити</span></span></a>
       <a class="link" href="https://t.me/axevyax" target="_blank" rel="noopener noreferrer"><span class="ico">➜</span><span><span class="name">Связаться</span><span class="desc">Личный Telegram</span></span></a>
     </nav>
+    <section class="commands" aria-labelledby="commands-title" id="commands">
+      <h2 id="commands-title">Команды VIAX AI</h2>
+      <p>Открой бота в Telegram и отправь одну из команд. Для обычного общения просто напиши сообщение.</p>
+      <div class="command-grid">
+        <div class="command"><code>/start</code><span>Запустить бота и показать подсказку</span></div>
+        <div class="command"><code>/reset</code><span>Очистить историю своего диалога</span></div>
+        <div class="command"><code>/stats</code><span>Посмотреть статистику текущего запуска</span></div>
+        <div class="command"><code>/owner</code><span>Сводка владельца; доступна только владельцу</span></div>
+        <div class="command"><code>/image описание</code><span>Создать изображение по текстовому запросу</span></div>
+        <div class="command"><code>/music запрос</code><span>Найти треки и доступные превью</span></div>
+      </div>
+      <p class="note">История чата и статистика пока хранятся в оперативной памяти и сбрасываются при перезапуске бота.</p>
+    </section>
     <footer>© 2026 VIAX ИИ · Сделано с ✦</footer>
   </main>
 </body>
