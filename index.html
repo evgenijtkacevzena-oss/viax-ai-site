@@ -29,8 +29,40 @@ footer{padding:27px 9vw;border-top:1px solid var(--line);display:flex;justify-co
 @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}@keyframes slowzoom{from{transform:scale(1.12)}to{transform:scale(1.04)}}@keyframes marquee{to{transform:translateX(-50%)}}
 @media(max-width:700px){.top{height:66px;padding:0 6vw}.nav{gap:12px}.nav a:not(.pill){display:none}.nav .pill{padding:10px}.hero{min-height:760px;padding:0 7vw 85px}.hero:before{background-position:58% center}.hero-stamp{right:4vw;bottom:85px}.section{padding:82px 7vw}.head{display:block}.desc{margin-top:20px}.cards{grid-template-columns:1fr}.photo-card{min-height:360px}.command{grid-template-columns:125px 1fr 15px;gap:10px}.command code{font-size:14px}.command span{font-size:11px}.final{padding:90px 7vw}.info-grid,.extra-grid{grid-template-columns:1fr}.privacy-note,.creator-panel{grid-template-columns:1fr}.hub-grid{grid-template-columns:repeat(2,1fr)}.nav{gap:9px}.nav .social{display:none}footer{padding:24px 7vw;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* VIAX motion layer */
+:root{--mx:50%;--my:35%;--scroll:0}
+html{scroll-padding-top:82px}
+body{background-image:radial-gradient(ellipse at var(--mx) var(--my),#ffffff09 0,transparent 38%)}
+body:after{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+.scroll-progress{position:fixed;z-index:30;top:0;left:0;height:2px;width:100%;transform-origin:left;transform:scaleX(var(--scroll));background:linear-gradient(90deg,#777,#fff);box-shadow:0 0 12px #fff6}
+.hero:before{will-change:transform}
+.hero-copy{animation:heroEnter 1.15s cubic-bezier(.2,.75,.2,1) both}
+.tag{animation:fadeIn .8s .15s both}
+.hero-stamp{transition:opacity .4s}
+.btn,.hub-link,.info-card,.extra-card,.photo-card{will-change:transform}
+.btn:active,.hub-link:active{transform:scale(.975)}
+.photo-card:before{will-change:transform}
+.info-card,.extra-card,.hub-link{position:relative;overflow:hidden}
+.info-card:after,.extra-card:after,.hub-link:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#ffffff0b 48%,transparent 72%);transform:translateX(-130%);transition:transform .75s}
+.info-card:hover:after,.extra-card:hover:after,.hub-link:hover:after{transform:translateX(130%)}
+.section .head h2{transition:letter-spacing .5s}
+.section .head:hover h2{letter-spacing:.005em}
+.reveal{transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
+.reveal.show{transition-delay:var(--delay,0ms)}
+.command{position:relative;overflow:hidden}
+.command:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:#eee;transform:scaleY(0);transform-origin:bottom;transition:transform .3s}
+.command:hover:before{transform:scaleY(1)}
+footer a{transition:color .25s}footer a:hover{color:#fff}
+@keyframes heroEnter{from{opacity:0;transform:translate3d(0,42px,0);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media(hover:hover) and (pointer:fine){.photo-card:hover{border-color:#ffffff77}.btn:hover{box-shadow:0 12px 35px #0008}}
+@media(max-width:700px){body:after{opacity:.08}.scroll-progress{height:3px}.hero-copy{animation-duration:.8s}.info-card,.extra-card{min-height:170px}}
+@media(prefers-reduced-motion:reduce){.hero-copy,.tag{animation:none!important}body:after{display:none}}
+
 </style></head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 <header class="top"><a class="logo" href="#">V<span>/</span>AX</a><nav class="nav"><a href="#about">О проекте</a><a href="#commands">Команды</a><a class="social" href="#privacy">Приватность</a><a class="social" href="https://t.me/axeevyax" target="_blank" rel="noopener">Канал</a><a class="social" href="https://t.me/+gcKt5eAr7Go4MWVi" target="_blank" rel="noopener">Чат</a><a class="social" href="https://t.me/axevyax" target="_blank" rel="noopener">Написать</a><a class="pill" href="https://t.me/ViaxSmartBot" target="_blank" rel="noopener">Зайти в VIAX ↗</a></nav></header>
 <main>
 <section class="hero"><div class="hero-copy"><div class="tag">VIAX / свой путь / 2026</div><h1>ТЁМНАЯ<br><span>СТОРОНА.</span></h1><p class="lead">Ночной лес. Пустая дорога. Свой маршрут. VIAX — твой ИИ-помощник, который всегда под рукой. Без лишнего шума.</p><div class="actions"><a class="btn solid" href="https://t.me/ViaxSmartBot" target="_blank" rel="noopener">Запустить бота ↗</a><a class="btn outline" href="#about">Смотреть дальше ↓</a></div></div><div class="hero-stamp">NO RULES. YOUR ROUTE. — 001</div></section>
@@ -64,4 +96,31 @@ footer{padding:27px 9vw;border-top:1px solid var(--line);display:flex;justify-co
 </main><footer><span>© 2026 VIAX / ТВОЙ МАРШРУТ</span><span><a href="https://t.me/+gcKt5eAr7Go4MWVi" target="_blank" rel="noopener">СООБЩЕСТВО</a>　·　<a href="https://t.me/axevyax" target="_blank" rel="noopener">СВЯЗЬ</a></span></footer>
 <script>(()=>{const u=new URL(location.href);let changed=false;for(const k of [...u.searchParams.keys()])if(k.toLowerCase().startsWith("utm_")||k.toLowerCase()==="ref"){u.searchParams.delete(k);changed=true}if(changed)history.replaceState(null,"",u.pathname+u.search+u.hash)})();</script>
 <script>(()=>{const els=document.querySelectorAll('.reveal');if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('show'))})();</script>
+
+<script>
+(()=> {
+ const root=document.documentElement;
+ let ticking=false;
+ const update=()=>{
+   const max=document.documentElement.scrollHeight-innerHeight;
+   root.style.setProperty('--scroll',max>0?(scrollY/max):0);
+   ticking=false;
+ };
+ addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true}},{passive:true});
+ update();
+ if(matchMedia('(pointer:fine)').matches){
+   addEventListener('pointermove',e=>{
+     root.style.setProperty('--mx',e.clientX+'px');
+     root.style.setProperty('--my',e.clientY+'px');
+   },{passive:true});
+ }
+ const items=[...document.querySelectorAll('.reveal')];
+ items.forEach((el,i)=>el.style.setProperty('--delay',(i%3)*85+'ms'));
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+   const target=document.querySelector(a.getAttribute('href'));
+   if(target){e.preventDefault();target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+ }));
+})();
+</script>
+
 </body></html>
