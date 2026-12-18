@@ -153,7 +153,7 @@ def normalize_for_moderation(message: str) -> list[str]:
     results = []
     for variant in (raw, raw.translate(OBFUSCATION_MAP)):
         # Remove separators only when they occur inside a word.
-        cleaned = re.sub(r"(?<=[а-яa-z])[^а-яa-z\\s]+(?=[а-яa-z])", "", variant)
+        cleaned = re.sub(r"(?<=[а-яa-z])[^а-яa-z\s]+(?=[а-яa-z])", "", variant)
         tokens = re.findall(r"[а-яa-z0-9@#$!]+", cleaned)
         words = ["".join(ch for ch in token if ch.isalpha()) for token in tokens]
         results.extend(word for word in words if word)
