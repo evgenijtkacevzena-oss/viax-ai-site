@@ -14,12 +14,12 @@ from groq import AsyncGroq
 BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 GROQ_KEY = os.getenv("GROQ_API_KEY", "").strip()
 MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b").strip()
-APP_ORIGIN = os.getenv("APP_ORIGIN", "https://viax-arcade.onrender.com").strip()
+APP_ORIGINS = [origin.strip() for origin in os.getenv("APP_ORIGINS", "https://viax-ai-site.onrender.com,https://viax-arcade.onrender.com").split(",") if origin.strip()]
 
 app = FastAPI(title="VIAX AI Mini App API", docs_url=None, redoc_url=None)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[APP_ORIGIN],
+    allow_origins=APP_ORIGINS,
     allow_credentials=False,
     allow_methods=["POST", "GET"],
     allow_headers=["Content-Type"],
