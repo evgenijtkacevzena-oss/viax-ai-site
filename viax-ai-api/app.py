@@ -205,14 +205,15 @@ def contains_insult(message: str) -> bool:
     # This catches e.g. "с_ка" or "щук@" without muting ordinary words
     # such as "щука" when they are written normally.
     raw = message.lower().replace("ё", "е")
-    for token in re.findall(r"[^\\s]+", raw):
+    for token in re.findall(r"[^\s]+", raw):
         normalized = token.translate(OBFUSCATION_MAP)
         letters = "".join(ch for ch in normalized if ch.isalpha())
+        core = token.strip(".,!?;:()[]{}<>\"'")
         has_disguise = (
-            any(not ch.isalnum() for ch in token)
-            or any(ch.isdigit() for ch in token)
-            or (any("a" <= ch <= "z" for ch in token)
-                and any("а" <= ch <= "я" for ch in token))
+            any(not ch.isalnum() for ch in core)
+            or any(ch.isdigit() for ch in core)
+            or (any("a" <= ch <= "z" for ch in core)
+                and any("а" <= ch <= "я" for ch in core))
         )
         if not has_disguise or len(letters) < 3:
             continue
