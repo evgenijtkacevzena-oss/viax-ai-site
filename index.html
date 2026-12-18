@@ -33,6 +33,19 @@ footer{border-top:1px solid #ffffff16;padding:23px 0;color:#7789a9;font-size:10p
 @media(max-width:760px){.features{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr;padding:55px 0 55px;gap:0}.art{min-height:330px;grid-row:1}.hero-copy{grid-row:2}.mascot{width:230px}.orb{width:300px}.hero h1{font-size:clamp(52px,13vw,78px)}.section-top{display:block}.section-top p{margin-top:14px}.bottom-panel{align-items:flex-start;flex-direction:column}}
 @media(max-width:560px){header{height:65px}.brand img{width:36px;height:36px}.menu{display:block}nav{display:none;position:absolute;top:65px;left:0;right:0;background:#0c1428;padding:12px 22px 18px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}nav.open{display:flex}nav a{padding:13px 0;border-bottom:1px solid #ffffff12}.wrap{width:calc(100% - 36px)}.hero{padding-top:30px}.art{min-height:280px}.mascot{width:205px}.orb{width:255px}.art-note{right:0;bottom:0}.hero p{font-size:13px}.section{padding:65px 0}.cards{grid-template-columns:1fr}.card{min-height:165px}.card h3{font-size:19px}.bottom{padding-bottom:60px}.bottom-panel{padding:24px}.foot{align-items:flex-start;flex-direction:column}.foot-links{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Нижняя панель быстрого доступа VIAX */
+.quick-dock{padding:0 0 76px}
+.dock-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.dock-link{min-height:112px;display:flex;align-items:center;gap:14px;padding:20px 17px;border:1px solid #49366f;border-radius:17px;background:linear-gradient(145deg,#120d20,#090d1b);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.dock-link:hover{transform:translateY(-4px);border-color:#bd83ff;box-shadow:0 12px 34px #8f45d52b}
+.dock-icon{flex:0 0 46px;width:46px;height:46px;display:grid;place-items:center;border:1px solid #a16be966;border-radius:14px;background:#43245f55;color:#d9a8ff;font-size:25px}
+.dock-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.dock-copy strong{font-size:14px;line-height:1.25;color:#f5eaff}
+.dock-copy small{font-size:11px;line-height:1.35;color:#b58aff}
+@media(max-width:760px){.dock-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.dock-grid{grid-template-columns:1fr}.dock-link{min-height:82px;padding:15px 17px}}
+
 </style>
 <meta name="color-scheme" content="dark">
 </head>
@@ -63,6 +76,24 @@ footer{border-top:1px solid #ffffff16;padding:23px 0;color:#7789a9;font-size:10p
 </svg><div class="art-note">VIAX AI — ТВОЙ ЦИФРОВОЙ ДРУГ ♛</div></div></section>
 <div class="strip">ОДИН ПРОЕКТ <b>✦</b> ЧЕТЫРЕ ПЕРЕХОДА <b>✦</b> ТВОЁ СООБЩЕСТВО</div>
 <section class="section wrap" id="links"><div class="section-top"><div><div class="eyebrow">01 / БЫСТРЫЙ ДОСТУП</div><h2>НАШИ ПЕРЕХОДНИКИ</h2></div><p>Все главные ссылки VIAX — в одном месте. Выбирай нужное и присоединяйся.</p></div><div class="cards"><a class="card" href="https://t.me/axeevyax" target="_blank" rel="noopener"><div class="card-head"><span class="icon">➤</span><small>01 / TELEGRAM CHANNEL</small></div><h3>Канал</h3><p>Новости, объявления и обновления проекта.</p><span class="arrow">↗</span></a><a class="card" href="https://t.me/+gcKt5eAr7Go4MWVi" target="_blank" rel="noopener"><div class="card-head"><span class="icon">◎</span><small>02 / TELEGRAM CHAT</small></div><h3>Чат</h3><p>Общайся и знакомься с участниками.</p><span class="arrow">↗</span></a><a class="card" href="https://t.me/axevyax" target="_blank" rel="noopener"><div class="card-head"><span class="icon">✉</span><small>03 / DIRECT MESSAGE</small></div><h3>Личные сообщения</h3><p>Напиши автору проекта напрямую.</p><span class="arrow">↗</span></a><a class="card" href="https://t.me/ViaxSmartBot" target="_blank" rel="noopener"><div class="card-head"><span class="icon">✧</span><small>04 / AI ASSISTANT</small></div><h3>ИИ-помощник</h3><p>Задавай вопросы и пробуй возможности бота.</p><span class="arrow">↗</span></a></div></section>
+
+
+<section class="quick-dock wrap" aria-label="Быстрые переходы VIAX">
+  <div class="dock-grid">
+    <a class="dock-link" href="https://t.me/axeevyax" target="_blank" rel="noopener noreferrer" aria-label="Канал VIAX — подписаться">
+      <span class="dock-icon" aria-hidden="true">♛</span><span class="dock-copy"><strong>Канал</strong><small>Подпишись</small></span>
+    </a>
+    <a class="dock-link" href="https://t.me/+gcKt5eAr7Go4MWVi" target="_blank" rel="noopener noreferrer" aria-label="Чат VIAX — общаться">
+      <span class="dock-icon" aria-hidden="true">☏</span><span class="dock-copy"><strong>Чат</strong><small>Общайся</small></span>
+    </a>
+    <a class="dock-link" href="https://t.me/axevyax" target="_blank" rel="noopener noreferrer" aria-label="Личные сообщения автору VIAX">
+      <span class="dock-icon" aria-hidden="true">✉</span><span class="dock-copy"><strong>Личные сообщения</strong><small>Твои переписки</small></span>
+    </a>
+    <a class="dock-link" href="https://t.me/ViaxSmartBot" target="_blank" rel="noopener noreferrer" aria-label="Открыть ИИ-помощника VIAX">
+      <span class="dock-icon" aria-hidden="true">✧</span><span class="dock-copy"><strong>ИИ</strong><small>Умный помощник</small></span>
+    </a>
+  </div>
+</section>
 
 </main>
 <footer><div class="wrap foot"><span>© 2026 VIAX · КОТ В КОРОНЕ</span><div class="foot-links"><a href="https://t.me/axeevyax" target="_blank" rel="noopener">КАНАЛ</a><a href="https://t.me/+gcKt5eAr7Go4MWVi" target="_blank" rel="noopener">ЧАТ</a><a href="https://t.me/axevyax" target="_blank" rel="noopener">АВТОР</a></div><span>СДЕЛАНО ДЛЯ VIAX.</span></div></footer>
