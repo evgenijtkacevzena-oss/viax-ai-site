@@ -150,25 +150,27 @@ def community_identity(init_data: str):
 
 def normalize_for_moderation(message: str) -> list[str]:
     raw = message.lower().replace("ё", "е")
-    # Keep both the original and transformed text so normal English insults
-    # are not lost when Latin lookalikes are converted.
-    variants = [raw, raw.translate(OBFUSCATION_MAP)]
     results = []
-    for variant in variants:
-        # Remove punctuation/symbols between letters: "у.б.л.ю.д@к".
-        compact = "".join(ch for ch in variant if ch.isalpha())
-        results.append(compact)
-        # Also inspect individual words to avoid joining unrelated sentences.
-        results.extend(
-            "".join(ch for ch in token if ch.isalpha())
-            for token in re.findall(r"[а-яa-z0-9@#$!]+", variant)
-        )
-    # Detect words split by spaces, e.g. "с у к а", without joining all normal text.
-    for variant in variants:
-        letters = re.findall(r"[а-яa-z]", variant)
-        if 4 <= len(letters) <= 24:
-            results.append("".join(letters))
-    return [word for word in results if word]
+    for variant in (raw, raw.translate(OBFUSCATION_MAP)):
+        # Remove separators only when they occur inside a word.
+        cleaned = re.sub(r"(?<=[а-яa-z])[^а-яa-z\\s]+(?=[а-яa-z])", "", variant)
+        tokens = re.findall(r"[а-яa-z0-9@#$!]+", cleaned)
+        words = ["".join(ch for ch in token if ch.isalpha()) for token in tokens]
+        results.extend(word for word in words if word)
+
+        # Catch letter-by-letter disguises such as "с у к а".
+        i = 0
+        while i < len(words):
+            if len(words[i]) == 1:
+                run = []
+                while i < len(words) and len(words[i]) == 1 and len(run) < 20:
+                    run.append(words[i])
+                    i += 1
+                if len(run) >= 4:
+                    results.append("".join(run))
+            else:
+                i += 1
+    return results
 
 def contains_insult(message: str) -> bool:
     words = normalize_for_moderation(message)
