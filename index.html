@@ -77,6 +77,24 @@ html{scroll-behavior:smooth}body{background-attachment:fixed}
 @media(max-width:700px){.play-zone{padding:0 0 55px}.play-card{border-radius:20px}.drag-track{height:88px}.drag-target{width:125px;font-size:11px}.drag-knob{width:62px;height:62px}.extra-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.hero-copy,.art,.halo,.sparkle{animation:none!important}.reveal{opacity:1;transform:none;transition:none}}
 
+
+/* VIAX royal orbit frame — refreshed */
+.art:before{
+  width:min(566px,94vw);padding:4px;
+  background:conic-gradient(from 0deg,#f6ddff 0deg,#9b35ff 24deg,#451078 54deg,transparent 82deg 112deg,#e2baff 145deg,#7820df 188deg,transparent 222deg 255deg,#f4d9ff 292deg,#8c22ff 330deg);
+  animation:spin 8.5s linear infinite;
+  filter:drop-shadow(0 0 7px #c078ff) drop-shadow(0 0 19px #8b25ff);
+}
+.art:after{
+  width:min(594px,98vw);border:1px dashed #c58aff99;
+  box-shadow:0 0 0 7px #8b25ff0b,0 0 28px #8b25ff44;
+  animation:spin 27s linear infinite reverse;
+}
+.art .halo:before{inset:30px;border:1px solid #d5a7ff88;box-shadow:0 0 15px #9b42ff66;animation:spin 19s linear infinite}
+.art .halo:after{inset:-38px;border:1px solid #a34cff66;box-shadow:0 0 0 8px #8b25ff0b,0 0 24px #8b25ff33;animation:spin 39s linear infinite reverse}
+.cat-art{border:3px solid #e4caff;box-shadow:0 0 0 5px #160a24,0 0 0 10px #8b25ff77,0 0 35px #b15cffcc,0 0 100px #7c20d977}
+@media(max-width:700px){.art:before{width:min(338px,87vw)}.art:after{width:min(360px,92vw)}}
+
 </style>
 </head>
 <body>
