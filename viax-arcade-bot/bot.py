@@ -2,11 +2,11 @@ import os
 import asyncio
 import threading
 from flask import Flask
-from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo, BotCommand
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo, BotCommand, MenuButtonWebApp
 from telegram.ext import Application, CommandHandler, ContextTypes
 
 TOKEN = os.getenv("BOT_TOKEN")
-APP_URL = os.getenv("APP_URL", "https://viax-arcade.onrender.com")
+APP_URL = os.getenv("APP_URL", "https://viax-ai-site.onrender.com/app/")
 health = Flask(__name__)
 
 @health.get("/")
@@ -14,9 +14,9 @@ def index():
     return "VIAX ARCADE bot is running", 200
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    keyboard = [[InlineKeyboardButton("🎮 Играть", web_app=WebAppInfo(url=APP_URL))]]
+    keyboard = [[InlineKeyboardButton("🚀 Открыть VIAX AI", web_app=WebAppInfo(url=APP_URL))]]
     await update.message.reply_text(
-        "Добро пожаловать в VIAX ARCADE! Выбирай игру:",
+        "Добро пожаловать в VIAX AI! Здесь доступны ИИ-чат, игры, общий чат и профиль:",
         reply_markup=InlineKeyboardMarkup(keyboard)
     )
 
@@ -24,7 +24,7 @@ async def games(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await start(update, context)
 
 async def open_app(update: Update, title: str, description: str):
-    keyboard = [[InlineKeyboardButton("Открыть VIAX ARCADE", web_app=WebAppInfo(url=APP_URL))]]
+    keyboard = [[InlineKeyboardButton("Открыть VIAX AI", web_app=WebAppInfo(url=APP_URL))]]
     await update.message.reply_text(
         f"{title}\n\n{description}\n\nВсе действия доступны внутри Mini App.",
         reply_markup=InlineKeyboardMarkup(keyboard)
@@ -46,6 +46,7 @@ def run_health():
     health.run(host="0.0.0.0", port=int(os.getenv("PORT", "10000")))
 
 async def post_init(application: Application):
+    await application.bot.set_chat_menu_button(menu_button=MenuButtonWebApp(text="VIAX AI", web_app=WebAppInfo(url=APP_URL)))
     await application.bot.set_my_commands([
         BotCommand("start", "Открыть игровой зал"),
         BotCommand("games", "Каталог игр"),
