@@ -59,6 +59,8 @@ def verify_init_data(init_data: str) -> int:
 
 community_messages = deque(maxlen=200)
 community_rate = defaultdict(deque)
+community_mutes = {}  # user_id -> Unix timestamp when chat mute expires
+COMMUNITY_MUTE_SECONDS = 30 * 60
 BANNED_ROOTS = ("хуй", "пизд", "еба", "бля", "сука", "мудак", "долбо", "гандон", "нахуй", "fuck", "shit", "bitch", "asshole")
 
 class CommunityRequest(BaseModel):
@@ -90,9 +92,17 @@ async def community_send(payload: CommunityRequest):
     message = payload.message.strip()
     if not message:
         raise HTTPException(400, "Пустое сообщение отправить нельзя.")
-    if contains_insult(message):
-        raise HTTPException(400, "Сообщение отклонено: в мини-чате нельзя оскорблять других.")
     now = time.time()
+    muted_until = community_mutes.get(user_id, 0)
+    if muted_until > now:
+        remaining = int(muted_until - now)
+        minutes, seconds = divmod(remaining, 60)
+        raise HTTPException(403, f"Ты временно не можешь писать в мини-чат. Осталось: {minutes} мин. {seconds} сек.")
+    if muted_until:
+        community_mutes.pop(user_id, None)
+    if contains_insult(message):
+        community_mutes[user_id] = now + COMMUNITY_MUTE_SECONDS
+        raise HTTPException(403, "За оскорбление выдан мут на 30 минут. В это время писать в мини-чат нельзя.")
     bucket = community_rate[user_id]
     while bucket and now - bucket[0] > 60:
         bucket.popleft()
