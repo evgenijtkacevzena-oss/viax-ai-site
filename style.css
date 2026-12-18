@@ -56,3 +56,16 @@ html:after{background-size:620px 420px;opacity:.22;animation-duration:27s;animat
 html:before,html:after{background-image:radial-gradient(2px 2px at 20px 30px,#75d9ff 98%,transparent),radial-gradient(2px 2px at 110px 170px,#a6eaff 98%,transparent),radial-gradient(3px 3px at 220px 90px,#4ebeff 98%,transparent),radial-gradient(2px 2px at 330px 240px,#d2f5ff 98%,transparent),radial-gradient(2px 2px at 440px 40px,#70cfff 98%,transparent)}
 html:before{opacity:.55;animation:viaxSnow 13s linear infinite}
 html:after{opacity:.32;animation-duration:19s;animation-delay:-8s}
+
+/* VIAX sharing panels */
+.invite-panel{margin:0 0 16px;border-color:#5a477d;background:linear-gradient(130deg,#201735,#151329)}
+.invite-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.invite-top img{width:58px;height:58px;object-fit:cover;border-radius:15px;border:1px solid #8e73ba;box-shadow:0 0 18px #76d8ff33}
+.invite-top b{font-size:14px}
+.invite-top p{margin:5px 0 0}
+#shareViax{width:100%}
+.invite-site{margin:28px auto;padding:24px;border:1px solid #5b477b;border-radius:22px;background:linear-gradient(120deg,#211437,#171025)}
+.invite-site-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.invite-site h3{margin:0 0 7px}
+.invite-site p{margin:0;color:#c4b8d7}
+@media(max-width:560px){.invite-site-inner{align-items:flex-start}.invite-site .primary{width:100%;text-align:center}}
