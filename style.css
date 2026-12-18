@@ -25,28 +25,28 @@ main{width:calc(100% - 9%);max-width:1740px;margin:0 auto}.hero{min-height:650px
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
 
-/* VIAX WINTER THEME */
-:root{--line:rgba(143,205,255,.25);--purple:#69baff;--bright:#8bd5ff;--lilac:#c8edff;--muted:#a9c1d5}
-body:before{background:radial-gradient(ellipse at 70% 37%,#123c67 0,transparent 36%),radial-gradient(ellipse at 4% 55%,#102b49 0,transparent 30%),linear-gradient(115deg,#050b15,#08182a 60%,#050914)}
-.ambient-a{background:#318bd2}.ambient-b{background:#174d91}
-.brand b,.nav a span,.section-title>a,.link-card small,.feature-grid article>b,.feature-grid a,footer span:first-child{color:#8bd5ff}
-.nav a.active:after{background:#78caff;box-shadow:0 0 18px #65baff}
-.open-telegram{border-color:#65baff;color:#bce8ff;box-shadow:inset 0 0 18px #54baff14,0 0 18px #54baff18}
-.open-telegram:hover{background:#368bc833;box-shadow:0 0 28px #54baff66}
-.pill{border-color:#4b9ed0;background:linear-gradient(110deg,#12324c,#0b1725);color:#e0f5ff}
-.pill span,.features-strip b{color:#a6e2ff;text-shadow:0 0 15px #42aaff}
-.hero h1 em{color:#75c9ff}.intro{border-color:#78caff}
-.primary{background:linear-gradient(100deg,#2479bd,#4eb7e8);box-shadow:0 0 30px #328ed866,inset 0 1px #ffffff55}
-.primary:hover{box-shadow:0 0 45px #54baffaa}
-.secondary:hover{border-color:#79cfff;background:#102b42}
-.art-halo{border-color:#63c5ff;box-shadow:0 0 28px #64caff,0 0 80px #2689df88,inset 0 0 35px #4baaff66}
-.signature{color:#8bd5ff;text-shadow:0 0 18px #3c9fff88}
-.section-title{border-color:#69baff}
-.link-card:hover{border-color:#4b9ed0;box-shadow:0 12px 35px #287fc633}
-.link-card>b{color:#a6ddff;text-shadow:0 0 15px #45aaff}
-.feature-grid article{background:linear-gradient(145deg,#10253a,#081321)}
-.about{border-color:rgba(143,205,255,.25)}
-html:before,html:after{content:"";position:fixed;inset:-120% 0 0;z-index:9;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#eaf8ff 98%,transparent),radial-gradient(2px 2px at 110px 170px,#bfeaff 98%,transparent),radial-gradient(3px 3px at 220px 90px,#fff 98%,transparent),radial-gradient(2px 2px at 330px 240px,#d8f3ff 98%,transparent),radial-gradient(2px 2px at 440px 40px,#fff 98%,transparent);background-size:480px 320px;opacity:.38;animation:viaxSnow 18s linear infinite}
+/* VIAX WINTER THEME — PURPLE */
+:root{--line:rgba(177,111,255,.25);--purple:#8e20ff;--bright:#a33cff;--lilac:#d8c0ff;--muted:#b9a8d0}
+body:before{background:radial-gradient(ellipse at 70% 37%,#35105b 0,transparent 36%),radial-gradient(ellipse at 4% 55%,#241044 0,transparent 30%),linear-gradient(115deg,#080510,#10091d 60%,#07040e)}
+.ambient-a{background:#7814df}.ambient-b{background:#4b0ba5}
+.brand b,.nav a span,.section-title>a,.link-card small,.feature-grid article>b,.feature-grid a,footer span:first-child{color:#c99cff}
+.nav a.active:after{background:#9b55ff;box-shadow:0 0 18px #922cff}
+.open-telegram{border-color:#9c4bff;color:#d9bdff;box-shadow:inset 0 0 18px #8424ff14,0 0 18px #8424ff18}
+.open-telegram:hover{background:#7c20d833;box-shadow:0 0 28px #8d2cff66}
+.pill{border-color:#8435c5;background:linear-gradient(110deg,#30124d,#130b1d);color:#e6d4fa}
+.pill span,.features-strip b{color:#d8b8ff;text-shadow:0 0 15px #8b30ff}
+.hero h1 em{color:#8e20ff}.intro{border-color:#8e22ff}
+.primary{background:linear-gradient(100deg,#6900e9,#8e19ff);box-shadow:0 0 30px #831cff66,inset 0 1px #ffffff55}
+.primary:hover{box-shadow:0 0 45px #9a3cffaa}
+.secondary:hover{border-color:#9c4bff;background:#21102f}
+.art-halo{border-color:#831cff;box-shadow:0 0 28px #9c2dff,0 0 80px #781bdf88,inset 0 0 35px #922dff66}
+.signature{color:#c99cff;text-shadow:0 0 18px #8d25ff88}
+.section-title{border-color:#8e20ff}
+.link-card:hover{border-color:#7834b8;box-shadow:0 12px 35px #7b24d633}
+.link-card>b{color:#c7a2ff;text-shadow:0 0 15px #8a32ff}
+.feature-grid article{background:linear-gradient(145deg,#160d21,#0b0910)}
+.about{border-color:rgba(177,111,255,.25)}
+html:before,html:after{content:"";position:fixed;inset:-120% 0 0;z-index:9;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#f5edff 98%,transparent),radial-gradient(2px 2px at 110px 170px,#e0caff 98%,transparent),radial-gradient(3px 3px at 220px 90px,#fff 98%,transparent),radial-gradient(2px 2px at 330px 240px,#eadbff 98%,transparent),radial-gradient(2px 2px at 440px 40px,#fff 98%,transparent);background-size:480px 320px;opacity:.38;animation:viaxSnow 18s linear infinite}
 html:after{background-size:620px 420px;opacity:.22;animation-duration:27s;animation-delay:-11s;transform:scale(1.15)}
 @keyframes viaxSnow{to{transform:translate3d(35px,120%,0)}}
 @media(prefers-reduced-motion:reduce){html:before,html:after{animation:none}}
