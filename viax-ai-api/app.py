@@ -56,6 +56,55 @@ def verify_init_data(init_data: str) -> int:
     except Exception:
         raise HTTPException(401, "Не удалось подтвердить Telegram-пользователя. Открой Mini App из бота.")
 
+
+community_messages = deque(maxlen=200)
+community_rate = defaultdict(deque)
+BANNED_ROOTS = ("хуй", "пизд", "еба", "бля", "сука", "мудак", "долбо", "гандон", "нахуй", "fuck", "shit", "bitch", "asshole")
+
+class CommunityRequest(BaseModel):
+    initData: str = Field(min_length=1, max_length=8192)
+    message: str = Field(min_length=1, max_length=300)
+
+def community_identity(init_data: str):
+    user_id = verify_init_data(init_data)
+    try:
+        pairs = dict(parse_qsl(init_data, keep_blank_values=True))
+        user = json.loads(pairs["user"])
+        name = " ".join(x for x in (user.get("first_name", ""), user.get("last_name", "")) if x).strip()
+        return user_id, (name[:40] or "Игрок")
+    except Exception:
+        return user_id, "Игрок"
+
+def contains_insult(message: str) -> bool:
+    normalized = "".join(ch for ch in message.lower().replace("ё", "е") if ch.isalpha() or ch.isspace())
+    words = normalized.split()
+    return any(word.startswith(root) for word in words for root in BANNED_ROOTS)
+
+@app.get("/community/messages")
+async def community_get():
+    return {"messages": list(community_messages)[-60:]}
+
+@app.post("/community/send")
+async def community_send(payload: CommunityRequest):
+    user_id, name = community_identity(payload.initData)
+    message = payload.message.strip()
+    if not message:
+        raise HTTPException(400, "Пустое сообщение отправить нельзя.")
+    if contains_insult(message):
+        raise HTTPException(400, "Сообщение отклонено: в мини-чате нельзя оскорблять других.")
+    now = time.time()
+    bucket = community_rate[user_id]
+    while bucket and now - bucket[0] > 60:
+        bucket.popleft()
+    if bucket and now - bucket[-1] < 2:
+        raise HTTPException(429, "Не отправляй сообщения слишком часто.")
+    if len(bucket) >= 20:
+        raise HTTPException(429, "Лимит: 20 сообщений в минуту.")
+    bucket.append(now)
+    item = {"user_id": user_id, "name": name, "message": message[:300], "time": int(now)}
+    community_messages.append(item)
+    return {"ok": True, "message": item}
+
 @app.get("/")
 async def health():
     return {"ok": True, "service": "VIAX AI Mini App API"}
