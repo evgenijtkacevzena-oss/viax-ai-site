@@ -95,6 +95,37 @@ html{scroll-behavior:smooth}body{background-attachment:fixed}
 .cat-art{border:3px solid #e4caff;box-shadow:0 0 0 5px #160a24,0 0 0 10px #8b25ff77,0 0 35px #b15cffcc,0 0 100px #7c20d977}
 @media(max-width:700px){.art:before{width:min(338px,87vw)}.art:after{width:min(360px,92vw)}}
 
+
+/* Mobile hero polish: keep the royal portrait and its caption separated */
+@media(max-width:700px){
+  .hero{padding-top:12px;gap:0}
+  .art{min-height:386px;margin:0 auto;width:100%;overflow:visible}
+  .cat-art{width:min(286px,76vw);transform:none}
+  .art:before{width:min(312px,83vw)}
+  .art:after{width:min(334px,89vw)}
+  .halo{width:min(300px,80vw)}
+  .art .halo:before{inset:18px}
+  .art .halo:after{inset:-22px}
+  .signature{
+    right:0;left:0;bottom:5px;width:100%;
+    text-align:center;font-size:13px;letter-spacing:.01em;
+    transform:none;white-space:normal;
+    text-shadow:0 0 12px #9b2bff,0 1px 5px #050309;
+  }
+  .hero-copy{padding:10px 0 0}
+  .tag{margin-bottom:2px}
+  h1{font-size:clamp(62px,16vw,84px);margin:18px 0 10px}
+  .hero h2{font-size:clamp(21px,6vw,25px);line-height:1.18}
+  .hero-copy>p{font-size:15px;line-height:1.55}
+}
+@media(min-width:701px) and (max-width:1050px){
+  .art{min-height:440px}
+  .cat-art{width:min(390px,80%)}
+  .art:before{width:min(420px,88%)}
+  .art:after{width:min(444px,94%)}
+  .signature{font-size:16px;right:2%;bottom:18px}
+}
+
 </style>
 </head>
 <body>
