@@ -74,12 +74,19 @@ button:active{transform:scale(.97)!important}
 .quick button:hover:after{transform:translateX(100%)}
 @media(max-width:420px){.hero{padding:20px;min-height:205px}.hero h1{font-size:28px}.hero-actions button{padding:11px 12px}}
 @media(prefers-reduced-motion:reduce){.live-dot,.hero-actions .primary:after{animation:none}}
+
+/* VIAX cat mascot and visible game polish */
+.hero{position:relative}
+.cat-photo{position:absolute;right:17px;top:68px;width:112px;height:112px;object-fit:cover;border-radius:28px;border:2px solid #e8c8ff;box-shadow:0 10px 32px #08031399,0 0 26px #c28cff55;transform:rotate(4deg);z-index:1}
+.hero h1,.hero p{max-width:68%;position:relative;z-index:2}
+.hero-actions{position:relative;z-index:2}
+@media(max-width:420px){.cat-photo{width:88px;height:88px;right:12px;top:78px;border-radius:22px}.hero h1,.hero p{max-width:68%}}
 </style></head>
 <body>
 <header class="top"><div class="logo">VIAX <em>ARCADE</em></div><div class="wallet">🪙 <b id="coins">0</b></div></header>
 <main>
 <section class="page active" id="home">
-<div class="hero"><div class="eyebrow"><span class="live-dot"></span> VIAX ARCADE · ОБНОВЛЕНО</div><h1>Добро пожаловать<br>в VIAX</h1><p>Игры, ИИ и всё самое важное о проекте — в одном приложении.</p><div class="hero-actions"><button class="primary" data-page="games">🎮 Играть</button><button class="secondary" data-page="ai">✦ Открыть ИИ</button><button class="secondary" data-page="vip">♛ VIP-клуб</button><button class="secondary" id="ownerShortcut" data-page="owner" style="display:none">⚙ OWNER</button></div></div>
+<div class="hero"><img class="cat-photo" src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=480&auto=format&fit=crop&q=85" alt="Кот — талисман VIAX" loading="eager"><div class="eyebrow"><span class="live-dot"></span> VIAX ARCADE · ОБНОВЛЕНО</div><h1>Добро пожаловать<br>в VIAX</h1><p>Игры, ИИ и всё самое важное о проекте — в одном приложении.</p><div class="hero-actions"><button class="primary" data-page="games">🎮 Играть</button><button class="secondary" data-page="ai">✦ Открыть ИИ</button><button class="secondary" data-page="vip">♛ VIP-клуб</button><button class="secondary" id="ownerShortcut" data-page="owner" style="display:none">⚙ OWNER</button></div></div>
 <div class="stats"><div class="stat"><b id="played">0</b><small>Сыграно игр</small></div><div class="stat"><b id="best">0</b><small>Рекорд</small></div><div class="stat"><b id="coinsStat">0</b><small>Монеты</small></div></div>
 <div class="section-title"><h2>Продолжим?</h2><span class="muted">Твой выбор</span></div><div class="quick"><button data-page="games">🎲<b>Игровой зал</b><small>Большая коллекция игр</small></button><button data-page="ai">✦<b>VIAX AI</b><small>Твой ИИ-помощник</small></button><button data-page="about">♛<b>О проекте</b><small>О сайте и приложении</small></button><button data-page="bot">🤖<b>О боте</b><small>Команды и переходники</small></button><button data-page="community">💬<b>Мини-чат</b><small>Общайся без оскорблений</small></button></div>
 <div class="section-title"><h2>Игра дня</h2><span class="muted">Рекомендуем</span></div><button class="game-card" style="width:100%;text-align:left" data-game="2048"><span class="game-icon">🔢</span><b>2048 — собери число</b><small>Объединяй плитки, планируй ходы и побей рекорд.</small><span class="tag">ГОЛОВОЛОМКА</span></button>
