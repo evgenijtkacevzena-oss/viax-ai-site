@@ -118,7 +118,21 @@ community_messages = deque(maxlen=200)
 community_rate = defaultdict(deque)
 community_mutes = {}  # user_id -> Unix timestamp when chat mute expires
 COMMUNITY_MUTE_SECONDS = 30 * 60
-BANNED_ROOTS = ("хуй", "пизд", "еба", "бля", "сука", "мудак", "долбо", "гандон", "нахуй", "fuck", "shit", "bitch", "asshole")
+BANNED_ROOTS = (
+    "хуй", "пизд", "еба", "бля", "сука", "мудак", "долбо", "гандон",
+    "нахуй", "ублюд", "мраз", "жоп", "fuck", "shit", "bitch", "asshole",
+    "bastard", "motherf", "cunt"
+)
+
+# Normalize common leetspeak and Latin lookalikes into Cyrillic.
+OBFUSCATION_MAP = str.maketrans({
+    "@": "а", "4": "а", "0": "о", "3": "з", "6": "б",
+    "1": "и", "!": "и", "$": "с", "5": "с", "7": "т",
+    "8": "в", "9": "д",
+    "a": "а", "e": "е", "o": "о", "p": "р", "c": "с",
+    "x": "х", "y": "у", "k": "к", "m": "м", "t": "т",
+    "b": "в", "h": "н",
+})
 
 class CommunityRequest(BaseModel):
     initData: str = Field(min_length=1, max_length=8192)
@@ -135,39 +149,30 @@ def community_identity(init_data: str):
         return user_id, "Игрок"
 
 def normalize_for_moderation(message: str) -> list[str]:
-    raw_text = message.lower().replace("ё", "е")
-    # Keep original Latin words for English profanity checks, and also create
-    # a homoglyph/leetspeak-normalized version for disguised Cyrillic insults.
-    raw_chunks = re.findall(r"[а-яa-z0-9@#$!]+", raw_text)
-    raw_words = ["".join(ch for ch in chunk if ch.isalpha()) for chunk in raw_chunks]
-    mapped_text = raw_text.translate(OBFUSCATION_MAP)
-    mapped_chunks = re.findall(r"[а-яa-z0-9@#$!]+", mapped_text)
-    mapped_words = ["".join(ch for ch in chunk if ch.isalpha()) for chunk in mapped_chunks]
-
-    def join_spaced_letters(words):
-        result = []
-        i = 0
-        while i < len(words):
-            if len(words[i]) == 1:
-                run = []
-                while i < len(words) and len(words[i]) == 1 and len(run) < 16:
-                    run.append(words[i])
-                    i += 1
-                if len(run) >= 4:
-                    result.append("".join(run))
-                else:
-                    result.extend(run)
-            else:
-                result.append(words[i])
-                i += 1
-        return result
-
-    # "у.б.л.ю.д.о.к" and "у б л ю д о к" are checked as joined tokens too.
-    return raw_words + mapped_words + join_spaced_letters(raw_words) + join_spaced_letters(mapped_words)
+    raw = message.lower().replace("ё", "е")
+    # Keep both the original and transformed text so normal English insults
+    # are not lost when Latin lookalikes are converted.
+    variants = [raw, raw.translate(OBFUSCATION_MAP)]
+    results = []
+    for variant in variants:
+        # Remove punctuation/symbols between letters: "у.б.л.ю.д@к".
+        compact = "".join(ch for ch in variant if ch.isalpha())
+        results.append(compact)
+        # Also inspect individual words to avoid joining unrelated sentences.
+        results.extend(
+            "".join(ch for ch in token if ch.isalpha())
+            for token in re.findall(r"[а-яa-z0-9@#$!]+", variant)
+        )
+    # Detect words split by spaces, e.g. "с у к а", without joining all normal text.
+    for variant in variants:
+        letters = re.findall(r"[а-яa-z]", variant)
+        if 4 <= len(letters) <= 24:
+            results.append("".join(letters))
+    return [word for word in results if word]
 
 def contains_insult(message: str) -> bool:
     words = normalize_for_moderation(message)
-    return any(word.startswith(root) for word in words for root in BANNED_ROOTS)
+    return any(root in word for word in words for root in BANNED_ROOTS)
 
 @app.get("/community/messages")
 async def community_get(init_data: str = Header(default="", alias="X-Telegram-Init-Data")):
