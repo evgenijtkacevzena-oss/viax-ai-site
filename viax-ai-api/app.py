@@ -123,6 +123,13 @@ BANNED_ROOTS = (
     "нахуй", "ублюд", "мраз", "жоп", "fuck", "shit", "bitch", "asshole",
     "bastard", "motherf", "cunt"
 )
+# Common direct insults; match whole normalized words and common inflections.
+DIRECT_INSULTS = {
+    "идиот", "идиота", "идиоту", "идиотом", "идиоты", "идиотов",
+    "дурак", "дурака", "дураку", "дураком", "дураки", "дураков",
+    "тупой", "тупая", "тупое", "тупые", "тупого", "тупым", "тупыми",
+    "тупица", "тупицы", "баран", "барана", "барану", "бараном", "бараны",
+}
 
 # Normalize common leetspeak and Latin lookalikes into Cyrillic.
 OBFUSCATION_MAP = str.maketrans({
@@ -173,15 +180,14 @@ def normalize_for_moderation(message: str) -> list[str]:
     return results
 
 def contains_insult(message: str) -> bool:
-    # Check every submitted message, but only mute on a clear word/root match.
-    # Avoid fuzzy matching: it can confuse harmless words with insults.
+    # Check every submitted message, but avoid fuzzy matches that catch harmless words.
     words = normalize_for_moderation(message)
+    if any(word in DIRECT_INSULTS for word in words):
+        return True
     for word in words:
         for root in BANNED_ROOTS:
             if word == root:
                 return True
-            # Allow common inflections only when the banned root begins the word.
-            # Short roots need an exact match to reduce accidental matches.
             if len(root) >= 4 and word.startswith(root) and len(word) - len(root) <= 3:
                 return True
     return False
@@ -199,6 +205,9 @@ async def community_send(payload: CommunityRequest):
     if not message:
         raise HTTPException(400, "Пустое сообщение отправить нельзя.")
     now = time.time()
+    # Verified owner is exempt from community mutes.
+    if user_id == 8032990245:
+        community_mutes.pop(user_id, None)
     muted_until = community_mutes.get(user_id, 0)
     if muted_until > now:
         remaining = int(muted_until - now)
@@ -206,7 +215,7 @@ async def community_send(payload: CommunityRequest):
         raise HTTPException(403, f"Ты временно не можешь писать в мини-чат. Осталось: {minutes} мин. {seconds} сек.")
     if muted_until:
         community_mutes.pop(user_id, None)
-    if contains_insult(message):
+    if user_id != 8032990245 and contains_insult(message):
         community_mutes[user_id] = now + COMMUNITY_MUTE_SECONDS
         raise HTTPException(403, "За оскорбление выдан мут на 30 минут. В это время писать в мини-чат нельзя.")
     bucket = community_rate[user_id]
