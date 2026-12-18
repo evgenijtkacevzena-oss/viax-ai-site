@@ -35,7 +35,7 @@ h1{font-size:clamp(76px,8vw,126px);line-height:.88;letter-spacing:-.085em;margin
 .features{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:30px;max-width:900px}.feature{min-height:82px;display:flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid #302039;border-radius:19px;background:#100b18e8;color:#c99aff}.feature i{font-style:normal;font-size:31px}.feature b{font-size:13px;line-height:1.35;color:#e2d5f0;font-weight:600}
 .art{min-height:580px;display:grid;place-items:center;position:relative;overflow:visible}.halo{position:absolute;width:min(560px,92%);aspect-ratio:1;border:5px solid #8b28ff;border-radius:50%;box-shadow:0 0 35px #8c26ff88,inset 0 0 55px #8c26ff55,0 0 130px #7414d944;background:radial-gradient(circle,#6e1ab52b,transparent 67%)}
 .halo:before,.halo:after{content:"";position:absolute;inset:22px;border:1px dashed #c88dff77;border-radius:50%;animation:spin 42s linear infinite}.halo:after{inset:-22px;border-style:solid;border-color:#7820b833;animation-direction:reverse;animation-duration:58s}
-.cat-art{position:relative;z-index:1;width:min(600px,100%);height:auto;filter:drop-shadow(0 24px 36px #000) drop-shadow(0 0 28px #9b38ff66);transform:translateY(12px)}
+.cat-art{position:relative;z-index:1;display:block;width:min(760px,115%);height:auto;object-fit:contain;filter:drop-shadow(0 24px 36px #000) drop-shadow(0 0 28px #9b38ff66);transform:translateY(12px);border-radius:18px;mix-blend-mode:screen}
 .signature{position:absolute;right:0;bottom:40px;z-index:2;color:#a84bff;font-size:21px;font-weight:800;font-style:italic;transform:rotate(-8deg);text-shadow:0 0 20px #9b2bff88}
 .chains{position:absolute;inset:0;pointer-events:none;opacity:.28;overflow:hidden;z-index:-1}.chains:before,.chains:after{content:"";position:absolute;width:18px;height:260px;border:5px solid #7b43a8;border-radius:50%;transform:rotate(-32deg);left:-10px;top:150px;box-shadow:0 38px 0 -3px #050309,0 38px 0 2px #7b43a8,0 76px 0 -3px #050309,0 76px 0 2px #7b43a8}.chains:after{left:auto;right:-15px;top:30px;transform:rotate(25deg)}
 .strip{border-block:1px solid #2a1b37;padding:17px 0;color:#9e8aaf;font-size:12px;letter-spacing:.18em;text-align:center}.strip b{color:#a449ff;margin:0 18px}
@@ -106,62 +106,7 @@ html{scroll-behavior:smooth}body{background-attachment:fixed}
 </div>
 <div class="art">
 <div class="halo"></div>
-<svg class="cat-art" viewBox="0 0 620 650" role="img" aria-label="Королевский чёрный кот VIAX в короне, фиолетовых очках и чёрном худи">
-<defs>
- <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0e5ff"/><stop offset=".24" stop-color="#8f849e"/><stop offset=".56" stop-color="#373044"/><stop offset="1" stop-color="#0b0911"/></linearGradient>
- <linearGradient id="ear" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#a98ac6"/><stop offset="1" stop-color="#211629"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0ff"/><stop offset=".25" stop-color="#d9a8ff"/><stop offset=".58" stop-color="#8a38d8"/><stop offset="1" stop-color="#32104d"/></linearGradient>
- <linearGradient id="glasses" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bd7aff"/><stop offset=".42" stop-color="#170c2d"/><stop offset="1" stop-color="#05040a"/></linearGradient>
- <linearGradient id="hood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#30283b"/><stop offset=".45" stop-color="#100d17"/><stop offset="1" stop-color="#030207"/></linearGradient>
- <filter id="softglow"><feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <filter id="shadow"><feGaussianBlur stdDeviation="12"/></filter>
-</defs>
-<ellipse cx="314" cy="614" rx="230" ry="25" fill="#8a27ff" opacity=".22" filter="url(#shadow)"/>
-<!-- hoodie and shoulders -->
-<path d="M56 620Q67 500 141 439Q188 404 245 397L380 397Q451 411 499 461Q554 523 574 620Z" fill="url(#hood)" stroke="#4c2868" stroke-width="5"/>
-<path d="M156 462Q220 423 309 433Q404 425 474 475L528 620H98Z" fill="#08060d" stroke="#382347" stroke-width="3"/>
-<path d="M175 449Q221 511 310 527Q405 511 452 449" fill="none" stroke="#665071" stroke-width="8"/>
-<!-- ears -->
-<path d="M164 224L111 45Q102 14 126 35L263 154Z" fill="url(#fur)" stroke="#bca6d4" stroke-width="8"/>
-<path d="M179 179L139 75L229 161Z" fill="url(#ear)" stroke="#806a94" stroke-width="4"/>
-<path d="M455 222L520 48Q530 16 548 42L560 227Z" fill="url(#fur)" stroke="#bca6d4" stroke-width="8"/>
-<path d="M471 176L524 78L533 188Z" fill="url(#ear)" stroke="#806a94" stroke-width="4"/>
-<!-- head -->
-<path d="M139 206Q154 117 307 113Q467 111 487 218L478 349Q464 435 315 462Q166 439 143 350Z" fill="url(#fur)" stroke="#b6a4c8" stroke-width="7"/>
-<path d="M154 247Q181 161 307 153Q430 151 469 247" fill="none" stroke="#d8c6e8" stroke-width="5" opacity=".35"/>
-<!-- cheek tufts -->
-<path d="M153 321L91 357L164 352L108 388L184 374M467 319L532 354L462 353L520 390L443 375" fill="none" stroke="#c8b7d8" stroke-width="8" stroke-linecap="round"/>
-<!-- muzzle -->
-<path d="M204 330Q245 297 306 330Q368 296 422 332Q408 407 314 415Q225 410 204 330Z" fill="#cfc4d8"/>
-<path d="M224 348Q258 321 302 350Q280 390 244 378Z" fill="#f1e8f4" opacity=".7"/>
-<path d="M321 350Q366 320 402 350Q383 386 345 380Z" fill="#f1e8f4" opacity=".7"/>
-<!-- sunglasses -->
-<path d="M158 247Q211 220 285 244L300 316Q283 348 220 337Q169 328 158 294Z" fill="url(#glasses)" stroke="#c28bff" stroke-width="8"/>
-<path d="M326 244Q399 220 466 249L460 295Q447 332 385 338Q337 344 321 315Z" fill="url(#glasses)" stroke="#c28bff" stroke-width="8"/>
-<path d="M172 258L263 240L283 286L191 314Z" fill="#d9a7ff" opacity=".22"/>
-<path d="M343 251L439 239L423 288L356 312Z" fill="#d9a7ff" opacity=".2"/>
-<path d="M298 263Q310 251 326 263" fill="none" stroke="#d8b2ff" stroke-width="9"/>
-<path d="M160 253L128 241M464 253L492 239" stroke="#c28bff" stroke-width="8" stroke-linecap="round"/>
-<!-- nose and mouth -->
-<path d="M292 365Q310 352 329 365L311 383Z" fill="#38213e" stroke="#e6cce9" stroke-width="3"/>
-<path d="M311 382Q300 403 281 398M311 382Q324 402 344 397" fill="none" stroke="#5b465d" stroke-width="4" stroke-linecap="round"/>
-<!-- whiskers -->
-<g stroke="#f1e5f6" stroke-width="3" opacity=".8" fill="none"><path d="M211 369L93 345M215 384L81 384M218 398L111 424M410 369L526 345M407 384L540 384M402 398L509 424"/></g>
-<!-- crown -->
-<path d="M172 165L147 66L218 113L310 17L395 113L469 62L448 169Q311 203 172 165Z" fill="url(#gold)" stroke="#e7c8ff" stroke-width="8" stroke-linejoin="round" filter="url(#softglow)"/>
-<path d="M171 151Q310 184 450 151L445 176Q309 207 177 176Z" fill="#35114e" stroke="#d9a6ff" stroke-width="5"/>
-<g fill="#f3dcff" stroke="#843bd0" stroke-width="3"><path d="M147 65L165 34L183 68Z"/><path d="M218 113L239 77L260 132Z"/><path d="M310 17L330 57L310 80L289 57Z"/><path d="M395 113L417 77L438 68Z"/><path d="M469 62L488 35L500 78Z"/></g>
-<g fill="#a84bff" stroke="#f0d7ff" stroke-width="3"><circle cx="181" cy="146" r="10"/><circle cx="245" cy="158" r="9"/><circle cx="310" cy="165" r="12"/><circle cx="377" cy="158" r="9"/><circle cx="439" cy="143" r="10"/></g>
-<!-- chain and pendant -->
-<path d="M201 443Q309 515 419 443" fill="none" stroke="#c5a5d9" stroke-width="9" stroke-linecap="round"/>
-<path d="M201 443Q309 515 419 443" fill="none" stroke="#45344e" stroke-width="4" stroke-dasharray="4 10"/>
-<path d="M310 491L310 524" stroke="#c8a4e8" stroke-width="7"/>
-<path d="M276 518L344 518L338 579L310 599L282 579Z" fill="#160d20" stroke="#c18aff" stroke-width="6"/>
-<path d="M286 529L334 529L330 569L310 584L290 569Z" fill="#28123c" stroke="#70419a" stroke-width="2"/>
-<text x="310" y="561" text-anchor="middle" fill="#f1ddff" font-family="Manrope,Arial" font-size="24" font-weight="900">VIAX</text>
-<!-- fur highlights -->
-<g stroke="#e5d7f0" stroke-width="3" opacity=".38" fill="none"><path d="M180 190Q203 165 236 163M435 192Q410 164 382 162M170 300Q188 277 204 271M451 300Q434 277 419 271M191 414Q215 434 242 435M433 413Q409 435 383 437"/></g>
-</svg>
+<img class="cat-art" src="/viax-royal-cat.webp" alt="Фотореалистичный чёрный кот VIAX в короне и очках">
 <div class="signature">VIAX AI — Твой цифровой друг. ♛</div>
 </div>
 </section>
