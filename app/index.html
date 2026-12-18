@@ -81,6 +81,29 @@ button:active{transform:scale(.97)!important}
 .hero h1,.hero p{max-width:68%;position:relative;z-index:2}
 .hero-actions{position:relative;z-index:2}
 @media(max-width:420px){.cat-photo{width:88px;height:88px;right:12px;top:78px;border-radius:22px}.hero h1,.hero p{max-width:68%}}
+
+/* VIAX WINTER THEME */
+:root{--bg:#07111d;--panel:#102238;--panel2:#17314c;--line:#294b69;--muted:#a9c5dc;--purple:#75caff;--pink:#a4e2ff;--gold:#d8f1ff;--text:#f4fbff}
+html{background:#07111d}
+body{background:radial-gradient(ellipse at 50% -15%,#17466c 0,transparent 50%),linear-gradient(180deg,#07111d,#081525 65%,#050d18)}
+.top{background:linear-gradient(180deg,#0b1c2d,#0b1a2a)}
+.logo em{color:#9cddff}
+.wallet{border-color:#477ba1;background:#122d45;color:#d9f3ff}
+.hero{border-color:#5799c2;background:linear-gradient(130deg,#123653,#18537b 60%,#26769a);box-shadow:inset 0 1px #ffffff22,0 12px 35px #020a1280}
+.hero:after{content:"❄";color:#eaf8ff20}
+.eyebrow{color:#d8f3ff}
+.hero p{color:#e3f5ff}
+.primary{background:linear-gradient(100deg,#277db8,#52bde4);box-shadow:0 6px 22px #48a9d944}
+.secondary{background:#122b40;border-color:#315774}
+.stat,.card,.game-card,.panel{background:linear-gradient(145deg,#11263b,#0b1a2b);border-color:#294b69}
+.quick button{background:#10263b;border-color:#294b69}
+.section-title h2{color:#f2faff}
+.muted,.stat small,.quick small{color:#a9c5dc}
+html:before,html:after{content:"";position:fixed;inset:-120% 0 0;z-index:50;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#eaf8ff 98%,transparent),radial-gradient(2px 2px at 110px 170px,#bfeaff 98%,transparent),radial-gradient(3px 3px at 220px 90px,#fff 98%,transparent),radial-gradient(2px 2px at 330px 240px,#d8f3ff 98%,transparent),radial-gradient(2px 2px at 440px 40px,#fff 98%,transparent);background-size:480px 320px;opacity:.3;animation:viaxSnow 20s linear infinite}
+html:after{background-size:620px 420px;opacity:.17;animation-duration:29s;animation-delay:-13s;transform:scale(1.15)}
+@keyframes viaxSnow{to{transform:translate3d(30px,120%,0)}}
+@media(prefers-reduced-motion:reduce){html:before,html:after{animation:none}}
+
 </style></head>
 <body>
 <header class="top"><div class="logo">VIAX <em>AI</em></div><div class="wallet">🪙 <b id="coins">0</b></div></header>
