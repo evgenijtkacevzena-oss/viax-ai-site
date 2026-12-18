@@ -50,3 +50,9 @@ html:before,html:after{content:"";position:fixed;inset:-120% 0 0;z-index:9;point
 html:after{background-size:620px 420px;opacity:.22;animation-duration:27s;animation-delay:-11s;transform:scale(1.15)}
 @keyframes viaxSnow{to{transform:translate3d(35px,120%,0)}}
 @media(prefers-reduced-motion:reduce){html:before,html:after{animation:none}}
+
+
+/* Falling icy-blue dots */
+html:before,html:after{background-image:radial-gradient(2px 2px at 20px 30px,#75d9ff 98%,transparent),radial-gradient(2px 2px at 110px 170px,#a6eaff 98%,transparent),radial-gradient(3px 3px at 220px 90px,#4ebeff 98%,transparent),radial-gradient(2px 2px at 330px 240px,#d2f5ff 98%,transparent),radial-gradient(2px 2px at 440px 40px,#70cfff 98%,transparent)}
+html:before{opacity:.55;animation:viaxSnow 13s linear infinite}
+html:after{opacity:.32;animation-duration:19s;animation-delay:-8s}
