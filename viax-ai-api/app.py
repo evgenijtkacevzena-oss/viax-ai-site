@@ -117,7 +117,8 @@ async def auth_me(init_data: str = Header(default="", alias="X-Telegram-Init-Dat
 community_messages = deque(maxlen=200)
 community_rate = defaultdict(deque)
 community_mutes = {}  # user_id -> Unix timestamp when chat mute expires
-COMMUNITY_MUTE_SECONDS = 30 * 60
+COMMUNITY_PROFANITY_MUTE_SECONDS = 30 * 60
+COMMUNITY_SIMPLE_INSULT_MUTE_SECONDS = 10 * 60
 BANNED_ROOTS = (
     "хуй", "пизд", "еба", "бля", "сука", "мудак", "долбо", "гандон",
     "нахуй", "ублюд", "мраз", "жоп", "fuck", "shit", "bitch", "asshole",
@@ -129,6 +130,7 @@ DIRECT_INSULTS = {
     "дурак", "дурака", "дураку", "дураком", "дураки", "дураков",
     "тупой", "тупая", "тупое", "тупые", "тупого", "тупым", "тупыми",
     "тупица", "тупицы", "баран", "барана", "барану", "бараном", "бараны",
+    "козел", "козла", "козлу", "козлом", "козлы", "козлов", "козёл", "козла", "козлу", "козлом", "козлы",
 }
 
 # Normalize common leetspeak and Latin lookalikes into Cyrillic.
@@ -179,18 +181,15 @@ def normalize_for_moderation(message: str) -> list[str]:
                 i += 1
     return results
 
-def contains_insult(message: str) -> bool:
-    # Check every submitted message, but avoid fuzzy matches that catch harmless words.
+def community_mute_duration(message: str) -> int:
     words = normalize_for_moderation(message)
     if any(word in DIRECT_INSULTS for word in words):
-        return True
+        return COMMUNITY_SIMPLE_INSULT_MUTE_SECONDS
     for word in words:
         for root in BANNED_ROOTS:
-            if word == root:
-                return True
-            if len(root) >= 4 and word.startswith(root) and len(word) - len(root) <= 3:
-                return True
-    return False
+            if word == root or (len(root) >= 4 and word.startswith(root) and len(word) - len(root) <= 3):
+                return COMMUNITY_PROFANITY_MUTE_SECONDS
+    return 0
 
 @app.get("/community/messages")
 async def community_get(init_data: str = Header(default="", alias="X-Telegram-Init-Data")):
@@ -215,9 +214,12 @@ async def community_send(payload: CommunityRequest):
         raise HTTPException(403, f"Ты временно не можешь писать в мини-чат. Осталось: {minutes} мин. {seconds} сек.")
     if muted_until:
         community_mutes.pop(user_id, None)
-    if user_id != 8032990245 and contains_insult(message):
-        community_mutes[user_id] = now + COMMUNITY_MUTE_SECONDS
-        raise HTTPException(403, "За оскорбление выдан мут на 30 минут. В это время писать в мини-чат нельзя.")
+    mute_duration = 0 if user_id == 8032990245 else community_mute_duration(message)
+    if mute_duration:
+        community_mutes[user_id] = now + mute_duration
+        minutes = mute_duration // 60
+        reason = "за мат" if mute_duration == COMMUNITY_PROFANITY_MUTE_SECONDS else "за оскорбление"
+        raise HTTPException(403, f"Получен мут на {minutes} минут {reason}. В это время писать в мини-чат нельзя.")
     bucket = community_rate[user_id]
     if bucket and now - bucket[-1] < 2:
         raise HTTPException(429, "Не отправляй сообщения слишком часто.")
