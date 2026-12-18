@@ -1,211 +1,40 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07030d">
-<meta name="google-site-verification" content="NlrphhYnZNzupxd1_9yZpxXWLkRMiB6JnRVYeS4oB1E">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="canonical" href="https://viax-ai-site.onrender.com/">
-<meta name="description" content="VIAX AI — умный Telegram-помощник. Канал, чат, личные сообщения и ИИ в одном месте.">
-<meta name="robots" content="index,follow">
-<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
-<meta property="og:site_name" content="VIAX AI"><meta property="og:title" content="VIAX AI — всегда рядом">
-<meta property="og:description" content="Твой цифровой друг: канал, чат, личные сообщения и ИИ-помощник.">
-<meta property="og:url" content="https://viax-ai-site.onrender.com/">
-<title>VIAX AI — твой цифровой друг</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#050309;--panel:#100b19;--line:#342044;--purple:#8b25ff;--lilac:#c18aff;--text:#f7f2ff;--muted:#a596b8}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 75% 34%,#6412a42c,transparent 37%),radial-gradient(ellipse at 8% 72%,#4d087022,transparent 34%),linear-gradient(180deg,#050309,#08040e 65%,#050309)}
-a{color:inherit;text-decoration:none}.wrap{width:min(1480px,calc(100% - 72px));margin:auto}
-header{height:92px;position:sticky;top:0;z-index:10;background:#08050de8;border:1px solid #342044;border-top:0;border-radius:0 0 28px 28px;backdrop-filter:blur(18px);box-shadow:0 12px 50px #0008}
-.head{height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 28px}.brand{display:flex;align-items:center;gap:14px;font-size:35px;font-weight:900;letter-spacing:-.07em}.brand img{width:62px;height:62px;filter:drop-shadow(0 0 14px #9b42ff88)}.brand span{color:var(--purple)}
-nav{display:flex;align-items:center;gap:clamp(16px,3vw,48px);font-size:15px;color:#c3b4d4}nav a{display:flex;align-items:center;gap:10px;transition:.2s}nav a:hover,nav a.active{color:#fff}nav a.active{position:relative}nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:-37px;height:4px;background:var(--purple);box-shadow:0 0 18px var(--purple)}
-.nav-icon{font-size:20px;color:#a95cff}.nav-telegram{border:1px solid #8e36d9;border-radius:30px;padding:13px 22px;color:#d4a9ff;box-shadow:0 0 22px #8e36d922}.nav-telegram:after{display:none}
-.menu{display:none;background:#130b1d;color:white;border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:20px}
-.hero{min-height:650px;display:grid;grid-template-columns:1fr 1.03fr;align-items:center;gap:18px;padding:48px 0 34px;position:relative;isolation:isolate}
-.hero-copy{position:relative;z-index:2;padding-left:4.5%}.tag{display:inline-flex;align-items:center;gap:12px;border:1px solid #7d31bd;background:#190c29;border-radius:30px;padding:11px 18px;color:#d9b7ff;font-size:15px;box-shadow:0 0 25px #8b25ff22}.tag b{font-size:22px;color:#e0c2ff}
-h1{font-size:clamp(76px,8vw,126px);line-height:.88;letter-spacing:-.085em;margin:24px 0 12px;font-weight:900}h1 span{color:#7419ef;text-shadow:0 0 35px #8526ff55}
-.hero h2{font-size:clamp(23px,2.1vw,34px);line-height:1.2;letter-spacing:-.04em;margin:0 0 20px;font-weight:800}
-.hero-copy>p{max-width:560px;border-left:3px solid #8d2cff;padding:0 0 0 20px;color:#aa9abf;font-size:20px;line-height:1.55;margin:0 0 36px}
-.actions{display:flex;gap:20px;flex-wrap:wrap}.cta{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:66px;padding:0 28px;border-radius:40px;background:linear-gradient(110deg,#7410ed,#941cff);color:#fff;font-size:17px;font-weight:700;box-shadow:0 8px 32px #7c19ed55;transition:.2s}.cta:hover{transform:translateY(-3px);box-shadow:0 12px 38px #912bff77}.cta.secondary{background:#100b18;border:1px solid #443052;box-shadow:none}.cta .arrow{font-size:23px}
-.features{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:30px;max-width:900px}.feature{min-height:82px;display:flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid #302039;border-radius:19px;background:#100b18e8;color:#c99aff}.feature i{font-style:normal;font-size:31px}.feature b{font-size:13px;line-height:1.35;color:#e2d5f0;font-weight:600}
-.art{min-height:580px;display:grid;place-items:center;position:relative;overflow:visible}.halo{position:absolute;width:min(560px,92%);aspect-ratio:1;border:5px solid #8b28ff;border-radius:50%;box-shadow:0 0 35px #8c26ff88,inset 0 0 55px #8c26ff55,0 0 130px #7414d944;background:radial-gradient(circle,#6e1ab52b,transparent 67%)}
-.halo:before,.halo:after{content:"";position:absolute;inset:22px;border:1px dashed #c88dff77;border-radius:50%;animation:spin 42s linear infinite}.halo:after{inset:-22px;border-style:solid;border-color:#7820b833;animation-direction:reverse;animation-duration:58s}
-.cat-art{position:relative;z-index:2;display:block;width:min(520px,86vw);aspect-ratio:1;height:auto;object-fit:cover;object-position:center;border-radius:50%;border:3px solid #c28aff;box-shadow:0 0 0 8px #170b24,0 0 34px #9b38ff99,0 0 90px #7c20d966;filter:drop-shadow(0 24px 36px #000);transform:translateY(12px)}
-.art:before{content:"";position:absolute;z-index:3;width:min(550px,92vw);aspect-ratio:1;border-radius:50%;padding:5px;background:conic-gradient(from 0deg,#f0d7ff 0deg,#8b25ff 32deg,transparent 68deg 112deg,#c18aff 148deg,#7020d8 190deg,transparent 226deg 270deg,#e7c7ff 306deg,#8b25ff 340deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 11s linear infinite;filter:drop-shadow(0 0 9px #a84bff) drop-shadow(0 0 20px #7020d8)}
-.art:after{content:"";position:absolute;z-index:3;width:min(574px,96vw);aspect-ratio:1;border-radius:50%;border:1px solid #c18aff55;box-shadow:0 0 0 7px #8b25ff0b,0 0 0 15px #8b25ff12,0 0 28px #8b25ff33;animation:spin 32s linear infinite reverse}
-.art .halo{border-width:2px;box-shadow:0 0 22px #8c26ff77,inset 0 0 45px #8c26ff35,0 0 105px #7414d933}
-.art .halo:before{inset:17px;border:1px dashed #d7b0ff99;animation:spin 34s linear infinite}
-.art .halo:after{inset:-28px;border:1px solid #a34cff44;box-shadow:0 0 0 8px #8b25ff0b;animation:spin 48s linear infinite reverse}
-.cat-art{border:4px solid #d6b0ff;box-shadow:0 0 0 5px #160a24,0 0 0 9px #8b25ff88,0 0 34px #a64cffaa,0 0 90px #7c20d966;}
-.signature{position:absolute;right:0;bottom:40px;z-index:2;color:#a84bff;font-size:21px;font-weight:800;font-style:italic;transform:rotate(-8deg);text-shadow:0 0 20px #9b2bff88}
-.chains{position:absolute;inset:0;pointer-events:none;opacity:.28;overflow:hidden;z-index:-1}.chains:before,.chains:after{content:"";position:absolute;width:18px;height:260px;border:5px solid #7b43a8;border-radius:50%;transform:rotate(-32deg);left:-10px;top:150px;box-shadow:0 38px 0 -3px #050309,0 38px 0 2px #7b43a8,0 76px 0 -3px #050309,0 76px 0 2px #7b43a8}.chains:after{left:auto;right:-15px;top:30px;transform:rotate(25deg)}
-.strip{border-block:1px solid #2a1b37;padding:17px 0;color:#9e8aaf;font-size:12px;letter-spacing:.18em;text-align:center}.strip b{color:#a449ff;margin:0 18px}
-.section{padding:54px 0 82px}.section-top{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:25px}.section-heading{border-left:4px solid #8a20ff;padding-left:18px}.eyebrow{font-size:12px;letter-spacing:.18em;color:#a75aff;margin-bottom:10px}.section h2{font-size:clamp(29px,3vw,42px);letter-spacing:-.055em;line-height:1.05;margin:0}.section-top p{max-width:480px;color:var(--muted);font-size:15px;line-height:1.7;margin:0}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card{position:relative;min-height:128px;padding:20px 22px;display:flex;align-items:center;gap:18px;border:1px solid #21192d;border-radius:22px;background:linear-gradient(145deg,#120d1b,#0b0811);transition:.23s;overflow:hidden}.card:before{content:"";position:absolute;width:130px;height:130px;right:-65px;top:-75px;border-radius:50%;background:#8c2aff20;filter:blur(8px)}.card:hover{transform:translateY(-5px);border-color:#8739c9;box-shadow:0 14px 35px #7c1ed52b}
-.card-icon{flex:0 0 54px;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#4a1b8c,#a12cff);color:white;font-size:27px;box-shadow:0 0 22px #8e2dff55}.card-copy{display:flex;flex-direction:column;gap:5px;min-width:0}.card-copy strong{font-size:17px;font-weight:700}.card-copy small{font-size:14px;color:#a75aff}.card-arrow{margin-left:auto;color:#9e4cff;font-size:22px}
-.about{padding:0 0 80px}.about-panel{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:30px 34px;border:1px solid #342044;border-radius:22px;background:linear-gradient(110deg,#180d27,#0c0812)}.about-panel h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.05em;margin:0}.about-panel p{font-size:14px;color:var(--muted);line-height:1.7;margin:8px 0 0}
-footer{border-top:1px solid #2a1b37;padding:23px 0;color:#857694;font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;align-items:center}.foot-links{display:flex;gap:20px}.foot-links a:hover{color:#c18aff}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:1050px){.wrap{width:min(100% - 44px,1480px)}.head{padding:0 18px}.brand{font-size:28px}.brand img{width:52px;height:52px}nav{gap:17px;font-size:13px}.hero{grid-template-columns:1fr .9fr}.hero-copy{padding-left:0}.features{grid-template-columns:repeat(2,1fr)}.feature{min-height:68px}.cards{grid-template-columns:repeat(2,1fr)}.art{min-height:480px}}
-@media(max-width:700px){header{height:72px;border-radius:0 0 18px 18px}.head{padding:0 16px}.brand{font-size:27px}.brand img{width:46px;height:46px}.menu{display:block}nav{display:none;position:absolute;top:72px;left:0;right:0;background:#0d0815;padding:12px 22px 18px;border-bottom:1px solid var(--line);border-radius:0 0 18px 18px;flex-direction:column;align-items:stretch;gap:0}nav.open{display:flex}nav a{padding:13px 0;border-bottom:1px solid #ffffff12}.nav-telegram{margin-top:10px;justify-content:center}.nav a.active:after{display:none}.wrap{width:calc(100% - 32px)}.hero{grid-template-columns:1fr;padding:20px 0 38px;gap:0;min-height:0}.art{grid-row:1;min-height:340px}.cat-art{width:min(310px,78vw)}.art:before{width:min(330px,84vw)}.art:after{width:min(350px,89vw)}.halo{width:min(330px,90%)}.signature{font-size:15px;right:3%;bottom:16px}.hero-copy{grid-row:2}.tag{font-size:12px;padding:9px 14px}h1{font-size:clamp(66px,17vw,92px);margin:20px 0 12px}.hero h2{font-size:24px}.hero-copy>p{font-size:16px;margin-bottom:24px}.actions{gap:10px}.cta{min-height:56px;padding:0 19px;font-size:14px}.features{margin-top:23px;gap:9px}.feature{padding:11px;gap:9px;border-radius:14px}.feature i{font-size:24px}.feature b{font-size:11px}.strip{font-size:9px;letter-spacing:.1em}.strip b{margin:0 7px}.section{padding:48px 0 58px}.section-top{display:block;margin-bottom:20px}.section-top p{margin:13px 0 0;font-size:13px}.section h2{font-size:30px}.cards{grid-template-columns:1fr;gap:10px}.card{min-height:88px;padding:15px 17px;border-radius:17px}.card-icon{width:46px;height:46px;flex-basis:46px;font-size:23px}.card-copy strong{font-size:15px}.card-copy small{font-size:12px}.about{padding-bottom:55px}.about-panel{align-items:flex-start;flex-direction:column;padding:23px}.foot{align-items:flex-start;flex-direction:column}.foot-links{flex-wrap:wrap}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
-/* Плавность, интерактив и мини-игра */
-html{scroll-behavior:smooth}body{background-attachment:fixed}
-.cta,.card,.feature,.tag,.nav-telegram{will-change:transform;transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s,background .32s}
-.cta:active,.card:active{transform:scale(.97)}
-.hero-copy{animation:riseIn .8s both}.art{animation:floatIn 1s .12s both}
-@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
-@keyframes floatIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.halo{animation:bob 7s ease-in-out infinite}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:translateY(0)}
-.play-zone{padding:10px 0 78px}.play-card{position:relative;overflow:hidden;border:1px solid #553078;border-radius:28px;padding:clamp(22px,4vw,42px);background:radial-gradient(ellipse at 85% 20%,#7422b82c,transparent 42%),linear-gradient(135deg,#160d23,#090710);box-shadow:0 20px 70px #0005}
-.play-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}.play-title{font-size:clamp(25px,3vw,39px);letter-spacing:-.05em;margin:0}.play-sub{color:#aa9abf;line-height:1.6;margin:10px 0 0;max-width:620px}.game-pill{border:1px solid #7541a0;border-radius:30px;padding:9px 14px;color:#d9b7ff;background:#21112e;font-size:12px}
-.drag-track{position:relative;height:100px;margin:32px 0 12px;border:1px dashed #71449a;border-radius:20px;background:#090610;display:flex;align-items:center;padding:0 14px;touch-action:pan-y}
-.drag-target{position:absolute;right:13px;top:10px;bottom:10px;width:145px;border:1px dashed #b276ed;border-radius:14px;display:grid;place-items:center;text-align:center;padding:8px;color:#d9b7ff;font-size:12px;line-height:1.4;background:#32134b55}
-.drag-knob{position:relative;z-index:2;width:70px;height:70px;border-radius:50%;border:2px solid #e1baff;background:radial-gradient(circle at 35% 25%,#d6a5ff,#7a20d5 70%);box-shadow:0 0 24px #a84bff99;display:grid;place-items:center;font-size:28px;cursor:grab;touch-action:none;user-select:none;transition:box-shadow .2s}
-.drag-knob:active{cursor:grabbing;box-shadow:0 0 35px #c38aff}
-.game-hint{color:#9e8caf;font-size:13px;margin:12px 0 0}.game-status{min-height:28px;color:#d6b3ff;font-weight:700;margin-top:12px}.game-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:15px}.tiny-btn{border:1px solid #68408a;background:#21112e;color:#ead7ff;border-radius:30px;padding:11px 17px;font:inherit;font-size:13px;cursor:pointer;transition:.2s}.tiny-btn:hover{background:#391b50;transform:translateY(-2px)}
-.extra-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}.extra-tile{border:1px solid #302039;border-radius:18px;padding:19px;background:#100b18;min-height:112px}.extra-tile b{display:block;color:#e8d7fa;margin-bottom:7px}.extra-tile span{font-size:13px;color:#a998bb;line-height:1.5}
-.sparkle{display:inline-block;animation:twinkle 2.4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.45;transform:scale(.8)}}
-@media(max-width:700px){.play-zone{padding:0 0 55px}.play-card{border-radius:20px}.drag-track{height:88px}.drag-target{width:125px;font-size:11px}.drag-knob{width:62px;height:62px}.extra-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.hero-copy,.art,.halo,.sparkle{animation:none!important}.reveal{opacity:1;transform:none;transition:none}}
-
-
-/* VIAX royal orbit frame — refreshed */
-.art:before{
-  width:min(566px,94vw);padding:4px;
-  background:conic-gradient(from 0deg,#f6ddff 0deg,#9b35ff 24deg,#451078 54deg,transparent 82deg 112deg,#e2baff 145deg,#7820df 188deg,transparent 222deg 255deg,#f4d9ff 292deg,#8c22ff 330deg);
-  animation:spin 8.5s linear infinite;
-  filter:drop-shadow(0 0 7px #c078ff) drop-shadow(0 0 19px #8b25ff);
-}
-.art:after{
-  width:min(594px,98vw);border:1px dashed #c58aff99;
-  box-shadow:0 0 0 7px #8b25ff0b,0 0 28px #8b25ff44;
-  animation:spin 27s linear infinite reverse;
-}
-.art .halo:before{inset:30px;border:1px solid #d5a7ff88;box-shadow:0 0 15px #9b42ff66;animation:spin 19s linear infinite}
-.art .halo:after{inset:-38px;border:1px solid #a34cff66;box-shadow:0 0 0 8px #8b25ff0b,0 0 24px #8b25ff33;animation:spin 39s linear infinite reverse}
-.cat-art{border:3px solid #e4caff;box-shadow:0 0 0 5px #160a24,0 0 0 10px #8b25ff77,0 0 35px #b15cffcc,0 0 100px #7c20d977}
-@media(max-width:700px){.art:before{width:min(338px,87vw)}.art:after{width:min(360px,92vw)}}
-
-
-/* Mobile hero polish: keep the royal portrait and its caption separated */
-@media(max-width:700px){
-  .hero{padding-top:12px;gap:0}
-  .art{min-height:386px;margin:0 auto;width:100%;overflow:visible}
-  .cat-art{width:min(286px,76vw);transform:none}
-  .art:before{width:min(312px,83vw)}
-  .art:after{width:min(334px,89vw)}
-  .halo{width:min(300px,80vw)}
-  .art .halo:before{inset:18px}
-  .art .halo:after{inset:-22px}
-  .signature{
-    right:0;left:0;bottom:5px;width:100%;
-    text-align:center;font-size:13px;letter-spacing:.01em;
-    transform:none;white-space:normal;
-    text-shadow:0 0 12px #9b2bff,0 1px 5px #050309;
-  }
-  .hero-copy{padding:10px 0 0}
-  .tag{margin-bottom:2px}
-  h1{font-size:clamp(62px,16vw,84px);margin:18px 0 10px}
-  .hero h2{font-size:clamp(21px,6vw,25px);line-height:1.18}
-  .hero-copy>p{font-size:15px;line-height:1.55}
-}
-@media(min-width:701px) and (max-width:1050px){
-  .art{min-height:440px}
-  .cat-art{width:min(390px,80%)}
-  .art:before{width:min(420px,88%)}
-  .art:after{width:min(444px,94%)}
-  .signature{font-size:16px;right:2%;bottom:18px}
-}
-
-</style>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090014">
+  <meta name="google-site-verification" content="NlrphhYnZNzupxd1_9yZpxXWLkRMiB6JnRVYeS4oB1E">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://viax-ai-site.onrender.com/">
+  <meta name="description" content="VIAX AI — твой цифровой мир.">
+  <title>VIAX AI — твой цифровой мир</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="chains" aria-hidden="true"></div>
-<header><div class="wrap head">
-<a class="brand" id="crownSecret" href="#top" aria-label="VIAX AI — главная"><img src="/favicon.svg" alt=""><b>VIAX <span>AI</span></b></a>
-<button class="menu" id="menu" aria-label="Открыть меню" aria-expanded="false">☰</button>
-<nav id="nav" aria-label="Главная навигация">
-<a class="active" href="#top"><span class="nav-icon">◆</span>Главная</a>
-<a href="#links"><span class="nav-icon">↗</span>Переходники</a>
-<a href="#features"><span class="nav-icon">★</span>Возможности</a>
-<a href="#about"><span class="nav-icon">ⓘ</span>О проекте</a>
-<a href="https://t.me/axeevyax" target="_blank" rel="noopener noreferrer"><span class="nav-icon">➤</span>Telegram</a>
-<a class="nav-telegram" href="https://t.me/ViaxSmartBot" target="_blank" rel="noopener noreferrer"><span>➤</span>Открыть TG</a>
-</nav></div></header>
-<main id="top">
-<section class="wrap hero">
-<div class="hero-copy">
-<div class="tag"><b>♛</b> Умный ИИ-помощник</div>
-<h1>VIAX <span>AI</span></h1>
-<h2>Всегда рядом. Всегда на твоей стороне.</h2>
-<p>Быстрый, умный и стильный ИИ-бот, который поможет тебе в любой ситуации.</p>
-<div class="actions">
-<a class="cta" href="https://t.me/ViaxSmartBot" target="_blank" rel="noopener noreferrer">➤ Перейти в Telegram <span class="arrow">→</span></a>
-<a class="cta secondary" href="#links">♧ Переходники <span class="arrow">→</span></a>
-</div>
-<div class="features" id="features">
-<div class="feature"><i>ϟ</i><b>Мгновенные<br>ответы</b></div>
-<div class="feature"><i>♢</i><b>Полная<br>безопасность</b></div>
-<div class="feature"><i>♛</i><b>Премиум<br>качество</b></div>
-<div class="feature"><i>∞</i><b>Без ограничений<br>в общении</b></div>
-</div>
-</div>
-<div class="art">
-<div class="halo"></div>
-<img class="cat-art" src="/viax-royal-cat.webp" alt="Фотореалистичный чёрный кот VIAX в короне и очках">
-<div class="signature">VIAX AI — Твой цифровой друг. ♛</div>
-</div>
-</section>
-<div class="strip">ОДИН ПРОЕКТ <b>✦</b> ЧЕТЫРЕ РАЗДЕЛА <b>✦</b> ТВОЁ СООБЩЕСТВО</div>
-<section class="section wrap" id="links">
-<div class="section-top"><div class="section-heading"><div class="eyebrow">01 / БЫСТРЫЙ ДОСТУП</div><h2>Наши переходники</h2></div><p>Все главные разделы VIAX — в одном месте. Выбирай нужный и присоединяйся.</p></div>
-<div class="cards">
-<a class="card" href="https://t.me/axeevyax" target="_blank" rel="noopener noreferrer" aria-label="Открыть канал VIAX"><span class="card-icon">♛</span><span class="card-copy"><strong>Канал</strong><small>Перейти</small></span><span class="card-arrow">↗</span></a>
-<a class="card" href="https://t.me/+gcKt5eAr7Go4MWVi" target="_blank" rel="noopener noreferrer" aria-label="Открыть чат VIAX"><span class="card-icon">☏</span><span class="card-copy"><strong>Чат</strong><small>Перейти</small></span><span class="card-arrow">↗</span></a>
-<a class="card" href="https://t.me/axevyax" target="_blank" rel="noopener noreferrer" aria-label="Написать в личные сообщения"><span class="card-icon">✉</span><span class="card-copy"><strong>Личные сообщения</strong><small>Перейти</small></span><span class="card-arrow">↗</span></a>
-<a class="card" href="https://t.me/ViaxSmartBot" target="_blank" rel="noopener noreferrer" aria-label="Открыть ИИ-помощника"><span class="card-icon">✧</span><span class="card-copy"><strong>ИИ</strong><small>Перейти</small></span><span class="card-arrow">↗</span></a>
-</div></section>
-
-<section class="wrap play-zone reveal" id="mini-game">
- <div class="play-card">
-  <div class="play-top"><div><div class="eyebrow">02 / МИНИ-ИГРА</div><h2 class="play-title">Проверь свою меткость <span class="sparkle">✦</span></h2><p class="play-sub">Перетащи светящийся круг к порталу «Зайти в бота». Попадёшь — откроется VIAX в Telegram.</p></div><span class="game-pill">✧ DRAG &amp; GO</span></div>
-  <div class="drag-track" id="dragTrack" aria-label="Перетащи круг к порталу"><div class="drag-target" id="dragTarget">ЗАЙТИ<br>В БОТА ↗</div><button class="drag-knob" id="dragKnob" type="button" aria-label="Перетащить круг к боту">✦</button></div>
-  <p class="game-hint">На телефоне — просто тяни пальцем. На компьютере — мышкой.</p>
-  <div class="game-status" id="gameStatus" aria-live="polite">Готов? Доставь круг к правому порталу.</div>
-  <div class="game-actions"><button class="tiny-btn" id="gameReset" type="button">↺ Начать заново</button><span class="game-pill">Награда: переход в Telegram</span></div>
- </div>
- <div class="extra-grid">
-  <div class="extra-tile"><b>♛ Коронный стиль</b><span>Фиолетовое сияние, мягкие переходы и живые детали по всей странице.</span></div>
-  <div class="extra-tile"><b>✦ Секретная кнопка</b><span>Нажми на корону в шапке сайта — получишь маленькое послание от VIAX.</span></div>
-  <div class="extra-tile"><b>☾ Комфортный режим</b><span>Анимации автоматически становятся спокойнее, если в телефоне включено уменьшение движения.</span></div>
- </div>
-</section>
-
-<section class="about wrap" id="about"><div class="about-panel"><div><h2>VIAX AI — всегда на связи</h2><p>Твой цифровой помощник и удобный доступ ко всему сообществу VIAX.</p></div><a class="cta" href="https://t.me/ViaxSmartBot" target="_blank" rel="noopener noreferrer">Открыть ИИ <span class="arrow">→</span></a></div></section>
-</main>
-<footer><div class="wrap foot"><span>© 2026 VIAX AI · КОТ В КОРОНЕ</span><div class="foot-links"><a href="https://t.me/axeevyax" target="_blank" rel="noopener noreferrer">КАНАЛ</a><a href="https://t.me/+gcKt5eAr7Go4MWVi" target="_blank" rel="noopener noreferrer">ЧАТ</a><a href="https://t.me/axevyax" target="_blank" rel="noopener noreferrer">ЛИЧНЫЕ СООБЩЕНИЯ</a></div><span>СДЕЛАНО ДЛЯ VIAX.</span></div></footer>
-<script>(()=>{const b=document.getElementById('menu'),n=document.getElementById('nav');b.addEventListener('click',()=>{const v=n.classList.toggle('open');b.setAttribute('aria-expanded',String(v));b.textContent=v?'✕':'☰'});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='☰'}));})();
-
-const knob=document.getElementById('dragKnob'),track=document.getElementById('dragTrack'),target=document.getElementById('dragTarget'),status=document.getElementById('gameStatus'),reset=document.getElementById('gameReset');
-let dragging=false,startX=0,startLeft=0,done=false;
-const maxLeft=()=>Math.max(0,track.clientWidth-knob.offsetWidth-28);
-function setLeft(v){knob.style.marginLeft=Math.max(0,Math.min(maxLeft(),v))+'px'}
-function pointerDown(e){if(done)return;dragging=true;startX=e.clientX;startLeft=parseFloat(knob.style.marginLeft)||0;knob.setPointerCapture(e.pointerId);status.textContent='Отлично! Ещё немного — к порталу.'}
-function pointerMove(e){if(!dragging)return;setLeft(startLeft+e.clientX-startX)}
-function pointerUp(){if(!dragging)return;dragging=false;const a=knob.getBoundingClientRect(),b=target.getBoundingClientRect();if(a.right>=b.left+8){done=true;status.textContent='Попадание! Открываем VIAX в Telegram…';knob.textContent='✓';setTimeout(()=>window.open('https://t.me/ViaxSmartBot','_blank','noopener'),450)}else{status.textContent='Почти! Дотяни круг до портала справа.'}}
-knob.addEventListener('pointerdown',pointerDown);knob.addEventListener('pointermove',pointerMove);knob.addEventListener('pointerup',pointerUp);knob.addEventListener('pointercancel',pointerUp);
-reset.addEventListener('click',()=>{done=false;dragging=false;knob.textContent='✦';knob.style.marginLeft='0px';status.textContent='Попробуй ещё раз — портал ждёт!'});
-const revealItems=document.querySelectorAll('.reveal');if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});revealItems.forEach(el=>io.observe(el))}else revealItems.forEach(el=>el.classList.add('visible'));
-document.getElementById('crownSecret').addEventListener('click',e=>{e.preventDefault();status.textContent='♛ Корона VIAX передаёт тебе привет!';document.getElementById('mini-game').scrollIntoView({behavior:'smooth'})});
-
-</script>
+  <div class="noise"></div><div class="glow glow-a"></div><div class="glow glow-b"></div>
+  <header class="topbar"><a class="brand" href="#top"><span class="brand-cat">♛</span><span>VIAX <b>AI</b></span></a><span class="live"><i></i> DIGITAL SPACE</span>
+    <nav class="top-links"><a href="https://t.me/axeevyax" target="_blank" rel="noopener">Канал</a><a href="https://t.me/+gcKt5eAr7Go4MWVi" target="_blank" rel="noopener">Чат</a><a href="https://t.me/ViaxSmartBot" target="_blank" rel="noopener">ИИ Бот ✦</a></nav>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow"><span></span> ДОБРО ПОЖАЛОВАТЬ В VIAX</div>
+      <h1>Твой мир.<br><em>Твои правила.</em></h1><p class="lead">Одна точка входа в твоё цифровое пространство.</p>
+      <div class="cat-stage"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="cat-frame"><img src="/viax-royal-cat.webp" alt="Кот в короне"></div><span class="crown-float">♛</span><span class="spark spark-one">✦</span><span class="spark spark-two">✧</span></div>
+      <a class="main-cta" href="https://t.me/ViaxSmartBot" target="_blank" rel="noopener"><span>➤</span> ЗАЙТИ В ИИ БОТА <b>↗</b></a>
+      <div class="quick-links">
+        <a class="quick-card" href="https://t.me/axevyax" target="_blank" rel="noopener"><span>◎</span><strong>Аккаунт</strong><small>@axevyax</small></a>
+        <a class="quick-card" href="https://t.me/axeevyax" target="_blank" rel="noopener"><span>✦</span><strong>Канал</strong><small>Новости VIAX</small></a>
+        <a class="quick-card" href="https://t.me/+gcKt5eAr7Go4MWVi" target="_blank" rel="noopener"><span>☏</span><strong>Чат</strong><small>Общение</small></a>
+      </div>
+    </section>
+    <section class="play-zone" id="games">
+      <div class="section-heading"><div><span class="eyebrow">НЕБОЛЬШОЙ ЧЕЛЛЕНДЖ</span><h2>Поиграем?</h2></div><span class="game-symbol">✧</span></div>
+      <div class="drag-game"><div class="game-copy"><span class="game-tag">МИНИ-ИГРА 01</span><h3>Поймай портал</h3><p>Перетащи светящийся шарик в портал и открой VIAX.</p></div><div class="game-board"><div class="drop-target" id="dropTarget"><span>ЗАЙДИ В ИИ БОТА</span><small>ПОРТАЛ</small></div><button class="drag-orb" id="dragOrb" aria-label="Перетащить шарик">✦</button></div><p class="game-hint" id="gameHint">Потяни шарик к порталу →</p></div>
+      <div class="luck-card"><div><span class="game-tag">МИНИ-ИГРА 02</span><h3>Искра удачи</h3><p id="luckText">Нажми кнопку — узнай свой символ дня.</p></div><button class="luck-button" id="luckButton">Испытать удачу <span>✧</span></button></div>
+    </section>
+  </main>
+  <footer><span class="footer-logo">VIAX AI</span><span>ТВОЁ ЦИФРОВОЕ ПРОСТРАНСТВО</span><span>© 2026</span></footer>
+  <nav class="bottom-nav" aria-label="Быстрая навигация"><a href="https://t.me/axeevyax" target="_blank" rel="noopener"><b>✦</b><span>Канал</span></a><a href="https://t.me/+gcKt5eAr7Go4MWVi" target="_blank" rel="noopener"><b>☏</b><span>Чат</span></a><a href="https://t.me/axevyax" target="_blank" rel="noopener"><b>◉</b><span>Профиль</span></a><a href="#games"><b>🎮</b><span>Игры</span></a><a href="#top" aria-label="Наверх"><b>⌃</b></a></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div><script src="script.js"></script>
 </body></html>
