@@ -11,6 +11,7 @@ from collections import defaultdict, deque
 from fastapi import FastAPI, HTTPException, Request, Header
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from starlette.middleware.gzip import GZipMiddleware
 from pydantic import BaseModel, Field
 from groq import AsyncGroq
 
@@ -27,6 +28,9 @@ app.add_middleware(
     allow_methods=["POST", "GET"],
     allow_headers=["Content-Type", "X-Telegram-Init-Data"],
 )
+
+# Compress larger JSON responses without changing API payloads or client behavior.
+app.add_middleware(GZipMiddleware, minimum_size=500)
 
 client = AsyncGroq(api_key=GROQ_KEY) if GROQ_KEY else None
 histories = defaultdict(list)
