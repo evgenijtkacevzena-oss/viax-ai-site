@@ -78,7 +78,7 @@ def verify_init_data(init_data: str) -> int:
             raise ValueError("missing or malformed hash")
         auth_date = int(pairs.get("auth_date", "0"))
         now = int(time.time())
-        if auth_date < now - 300 or auth_date > now + 30:
+        if auth_date < now - 3600 or auth_date > now + 30:
             raise ValueError("expired initData")
         check_string = "\n".join(f"{k}={v}" for k, v in sorted(pairs.items()))
         secret = hmac.new(b"WebAppData", BOT_TOKEN.encode(), hashlib.sha256).digest()
