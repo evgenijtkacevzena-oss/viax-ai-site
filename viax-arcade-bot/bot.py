@@ -2,7 +2,7 @@ import os
 import asyncio
 import threading
 from flask import Flask
-from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo, BotCommand
 from telegram.ext import Application, CommandHandler, ContextTypes
 
 TOKEN = os.getenv("BOT_TOKEN")
@@ -26,7 +26,7 @@ async def games(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def open_app(update: Update, title: str, description: str):
     keyboard = [[InlineKeyboardButton("Открыть VIAX ARCADE", web_app=WebAppInfo(url=APP_URL))]]
     await update.message.reply_text(
-        f"{title}\\n\\n{description}\\n\\nВсе действия доступны внутри Mini App.",
+        f"{title}\n\n{description}\n\nВсе действия доступны внутри Mini App.",
         reply_markup=InlineKeyboardMarkup(keyboard)
     )
 
@@ -45,11 +45,21 @@ async def profile(update: Update, context: ContextTypes.DEFAULT_TYPE):
 def run_health():
     health.run(host="0.0.0.0", port=int(os.getenv("PORT", "10000")))
 
+async def post_init(application: Application):
+    await application.bot.set_my_commands([
+        BotCommand("start", "Открыть игровой зал"),
+        BotCommand("games", "Каталог игр"),
+        BotCommand("vip", "VIP-клуб и покупка"),
+        BotCommand("daily", "Ежедневные монеты"),
+        BotCommand("bonus", "VIP-бонус"),
+        BotCommand("profile", "Профиль и рекорды"),
+    ])
+
 def main():
     if not TOKEN:
         raise RuntimeError("Set BOT_TOKEN in Render environment variables")
     threading.Thread(target=run_health, daemon=True).start()
-    app = Application.builder().token(TOKEN).build()
+    app = Application.builder().token(TOKEN).post_init(post_init).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("games", games))
     app.add_handler(CommandHandler("vip", vip))
