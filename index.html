@@ -48,12 +48,35 @@ footer{border-top:1px solid #2a1b37;padding:23px 0;color:#857694;font-size:12px}
 @media(max-width:1050px){.wrap{width:min(100% - 44px,1480px)}.head{padding:0 18px}.brand{font-size:28px}.brand img{width:52px;height:52px}nav{gap:17px;font-size:13px}.hero{grid-template-columns:1fr .9fr}.hero-copy{padding-left:0}.features{grid-template-columns:repeat(2,1fr)}.feature{min-height:68px}.cards{grid-template-columns:repeat(2,1fr)}.art{min-height:480px}}
 @media(max-width:700px){header{height:72px;border-radius:0 0 18px 18px}.head{padding:0 16px}.brand{font-size:27px}.brand img{width:46px;height:46px}.menu{display:block}nav{display:none;position:absolute;top:72px;left:0;right:0;background:#0d0815;padding:12px 22px 18px;border-bottom:1px solid var(--line);border-radius:0 0 18px 18px;flex-direction:column;align-items:stretch;gap:0}nav.open{display:flex}nav a{padding:13px 0;border-bottom:1px solid #ffffff12}.nav-telegram{margin-top:10px;justify-content:center}.nav a.active:after{display:none}.wrap{width:calc(100% - 32px)}.hero{grid-template-columns:1fr;padding:20px 0 38px;gap:0;min-height:0}.art{grid-row:1;min-height:340px}.cat-art{width:min(390px,100%)}.halo{width:min(330px,90%)}.signature{font-size:15px;right:3%;bottom:16px}.hero-copy{grid-row:2}.tag{font-size:12px;padding:9px 14px}h1{font-size:clamp(66px,17vw,92px);margin:20px 0 12px}.hero h2{font-size:24px}.hero-copy>p{font-size:16px;margin-bottom:24px}.actions{gap:10px}.cta{min-height:56px;padding:0 19px;font-size:14px}.features{margin-top:23px;gap:9px}.feature{padding:11px;gap:9px;border-radius:14px}.feature i{font-size:24px}.feature b{font-size:11px}.strip{font-size:9px;letter-spacing:.1em}.strip b{margin:0 7px}.section{padding:48px 0 58px}.section-top{display:block;margin-bottom:20px}.section-top p{margin:13px 0 0;font-size:13px}.section h2{font-size:30px}.cards{grid-template-columns:1fr;gap:10px}.card{min-height:88px;padding:15px 17px;border-radius:17px}.card-icon{width:46px;height:46px;flex-basis:46px;font-size:23px}.card-copy strong{font-size:15px}.card-copy small{font-size:12px}.about{padding-bottom:55px}.about-panel{align-items:flex-start;flex-direction:column;padding:23px}.foot{align-items:flex-start;flex-direction:column}.foot-links{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Плавность, интерактив и мини-игра */
+html{scroll-behavior:smooth}body{background-attachment:fixed}
+.cta,.card,.feature,.tag,.nav-telegram{will-change:transform;transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s,background .32s}
+.cta:active,.card:active{transform:scale(.97)}
+.hero-copy{animation:riseIn .8s both}.art{animation:floatIn 1s .12s both}
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floatIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.halo{animation:bob 7s ease-in-out infinite}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+.play-zone{padding:10px 0 78px}.play-card{position:relative;overflow:hidden;border:1px solid #553078;border-radius:28px;padding:clamp(22px,4vw,42px);background:radial-gradient(ellipse at 85% 20%,#7422b82c,transparent 42%),linear-gradient(135deg,#160d23,#090710);box-shadow:0 20px 70px #0005}
+.play-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}.play-title{font-size:clamp(25px,3vw,39px);letter-spacing:-.05em;margin:0}.play-sub{color:#aa9abf;line-height:1.6;margin:10px 0 0;max-width:620px}.game-pill{border:1px solid #7541a0;border-radius:30px;padding:9px 14px;color:#d9b7ff;background:#21112e;font-size:12px}
+.drag-track{position:relative;height:100px;margin:32px 0 12px;border:1px dashed #71449a;border-radius:20px;background:#090610;display:flex;align-items:center;padding:0 14px;touch-action:pan-y}
+.drag-target{position:absolute;right:13px;top:10px;bottom:10px;width:145px;border:1px dashed #b276ed;border-radius:14px;display:grid;place-items:center;text-align:center;padding:8px;color:#d9b7ff;font-size:12px;line-height:1.4;background:#32134b55}
+.drag-knob{position:relative;z-index:2;width:70px;height:70px;border-radius:50%;border:2px solid #e1baff;background:radial-gradient(circle at 35% 25%,#d6a5ff,#7a20d5 70%);box-shadow:0 0 24px #a84bff99;display:grid;place-items:center;font-size:28px;cursor:grab;touch-action:none;user-select:none;transition:box-shadow .2s}
+.drag-knob:active{cursor:grabbing;box-shadow:0 0 35px #c38aff}
+.game-hint{color:#9e8caf;font-size:13px;margin:12px 0 0}.game-status{min-height:28px;color:#d6b3ff;font-weight:700;margin-top:12px}.game-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:15px}.tiny-btn{border:1px solid #68408a;background:#21112e;color:#ead7ff;border-radius:30px;padding:11px 17px;font:inherit;font-size:13px;cursor:pointer;transition:.2s}.tiny-btn:hover{background:#391b50;transform:translateY(-2px)}
+.extra-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}.extra-tile{border:1px solid #302039;border-radius:18px;padding:19px;background:#100b18;min-height:112px}.extra-tile b{display:block;color:#e8d7fa;margin-bottom:7px}.extra-tile span{font-size:13px;color:#a998bb;line-height:1.5}
+.sparkle{display:inline-block;animation:twinkle 2.4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.45;transform:scale(.8)}}
+@media(max-width:700px){.play-zone{padding:0 0 55px}.play-card{border-radius:20px}.drag-track{height:88px}.drag-target{width:125px;font-size:11px}.drag-knob{width:62px;height:62px}.extra-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.hero-copy,.art,.halo,.sparkle{animation:none!important}.reveal{opacity:1;transform:none;transition:none}}
+
 </style>
 </head>
 <body>
 <div class="chains" aria-hidden="true"></div>
 <header><div class="wrap head">
-<a class="brand" href="#top" aria-label="VIAX AI — главная"><img src="/favicon.svg" alt=""><b>VIAX <span>AI</span></b></a>
+<a class="brand" id="crownSecret" href="#top" aria-label="VIAX AI — главная"><img src="/favicon.svg" alt=""><b>VIAX <span>AI</span></b></a>
 <button class="menu" id="menu" aria-label="Открыть меню" aria-expanded="false">☰</button>
 <nav id="nav" aria-label="Главная навигация">
 <a class="active" href="#top"><span class="nav-icon">◆</span>Главная</a>
@@ -151,8 +174,38 @@ footer{border-top:1px solid #2a1b37;padding:23px 0;color:#857694;font-size:12px}
 <a class="card" href="https://t.me/axevyax" target="_blank" rel="noopener noreferrer" aria-label="Написать в личные сообщения"><span class="card-icon">✉</span><span class="card-copy"><strong>Личные сообщения</strong><small>Перейти</small></span><span class="card-arrow">↗</span></a>
 <a class="card" href="https://t.me/ViaxSmartBot" target="_blank" rel="noopener noreferrer" aria-label="Открыть ИИ-помощника"><span class="card-icon">✧</span><span class="card-copy"><strong>ИИ</strong><small>Перейти</small></span><span class="card-arrow">↗</span></a>
 </div></section>
+
+<section class="wrap play-zone reveal" id="mini-game">
+ <div class="play-card">
+  <div class="play-top"><div><div class="eyebrow">02 / МИНИ-ИГРА</div><h2 class="play-title">Проверь свою меткость <span class="sparkle">✦</span></h2><p class="play-sub">Перетащи светящийся круг к порталу «Зайти в бота». Попадёшь — откроется VIAX в Telegram.</p></div><span class="game-pill">✧ DRAG &amp; GO</span></div>
+  <div class="drag-track" id="dragTrack" aria-label="Перетащи круг к порталу"><div class="drag-target" id="dragTarget">ЗАЙТИ<br>В БОТА ↗</div><button class="drag-knob" id="dragKnob" type="button" aria-label="Перетащить круг к боту">✦</button></div>
+  <p class="game-hint">На телефоне — просто тяни пальцем. На компьютере — мышкой.</p>
+  <div class="game-status" id="gameStatus" aria-live="polite">Готов? Доставь круг к правому порталу.</div>
+  <div class="game-actions"><button class="tiny-btn" id="gameReset" type="button">↺ Начать заново</button><span class="game-pill">Награда: переход в Telegram</span></div>
+ </div>
+ <div class="extra-grid">
+  <div class="extra-tile"><b>♛ Коронный стиль</b><span>Фиолетовое сияние, мягкие переходы и живые детали по всей странице.</span></div>
+  <div class="extra-tile"><b>✦ Секретная кнопка</b><span>Нажми на корону в шапке сайта — получишь маленькое послание от VIAX.</span></div>
+  <div class="extra-tile"><b>☾ Комфортный режим</b><span>Анимации автоматически становятся спокойнее, если в телефоне включено уменьшение движения.</span></div>
+ </div>
+</section>
+
 <section class="about wrap" id="about"><div class="about-panel"><div><h2>VIAX AI — всегда на связи</h2><p>Твой цифровой помощник и удобный доступ ко всему сообществу VIAX.</p></div><a class="cta" href="https://t.me/ViaxSmartBot" target="_blank" rel="noopener noreferrer">Открыть ИИ <span class="arrow">→</span></a></div></section>
 </main>
 <footer><div class="wrap foot"><span>© 2026 VIAX AI · КОТ В КОРОНЕ</span><div class="foot-links"><a href="https://t.me/axeevyax" target="_blank" rel="noopener noreferrer">КАНАЛ</a><a href="https://t.me/+gcKt5eAr7Go4MWVi" target="_blank" rel="noopener noreferrer">ЧАТ</a><a href="https://t.me/axevyax" target="_blank" rel="noopener noreferrer">ЛИЧНЫЕ СООБЩЕНИЯ</a></div><span>СДЕЛАНО ДЛЯ VIAX.</span></div></footer>
-<script>(()=>{const b=document.getElementById('menu'),n=document.getElementById('nav');b.addEventListener('click',()=>{const v=n.classList.toggle('open');b.setAttribute('aria-expanded',String(v));b.textContent=v?'✕':'☰'});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='☰'}));})();</script>
+<script>(()=>{const b=document.getElementById('menu'),n=document.getElementById('nav');b.addEventListener('click',()=>{const v=n.classList.toggle('open');b.setAttribute('aria-expanded',String(v));b.textContent=v?'✕':'☰'});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='☰'}));})();
+
+const knob=document.getElementById('dragKnob'),track=document.getElementById('dragTrack'),target=document.getElementById('dragTarget'),status=document.getElementById('gameStatus'),reset=document.getElementById('gameReset');
+let dragging=false,startX=0,startLeft=0,done=false;
+const maxLeft=()=>Math.max(0,track.clientWidth-knob.offsetWidth-28);
+function setLeft(v){knob.style.marginLeft=Math.max(0,Math.min(maxLeft(),v))+'px'}
+function pointerDown(e){if(done)return;dragging=true;startX=e.clientX;startLeft=parseFloat(knob.style.marginLeft)||0;knob.setPointerCapture(e.pointerId);status.textContent='Отлично! Ещё немного — к порталу.'}
+function pointerMove(e){if(!dragging)return;setLeft(startLeft+e.clientX-startX)}
+function pointerUp(){if(!dragging)return;dragging=false;const a=knob.getBoundingClientRect(),b=target.getBoundingClientRect();if(a.right>=b.left+8){done=true;status.textContent='Попадание! Открываем VIAX в Telegram…';knob.textContent='✓';setTimeout(()=>window.open('https://t.me/ViaxSmartBot','_blank','noopener'),450)}else{status.textContent='Почти! Дотяни круг до портала справа.'}}
+knob.addEventListener('pointerdown',pointerDown);knob.addEventListener('pointermove',pointerMove);knob.addEventListener('pointerup',pointerUp);knob.addEventListener('pointercancel',pointerUp);
+reset.addEventListener('click',()=>{done=false;dragging=false;knob.textContent='✦';knob.style.marginLeft='0px';status.textContent='Попробуй ещё раз — портал ждёт!'});
+const revealItems=document.querySelectorAll('.reveal');if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});revealItems.forEach(el=>io.observe(el))}else revealItems.forEach(el=>el.classList.add('visible'));
+document.getElementById('crownSecret').addEventListener('click',e=>{e.preventDefault();status.textContent='♛ Корона VIAX передаёт тебе привет!';document.getElementById('mini-game').scrollIntoView({behavior:'smooth'})});
+
+</script>
 </body></html>
