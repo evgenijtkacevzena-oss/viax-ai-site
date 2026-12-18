@@ -23,6 +23,25 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def games(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await start(update, context)
 
+async def open_app(update: Update, title: str, description: str):
+    keyboard = [[InlineKeyboardButton("Открыть VIAX ARCADE", web_app=WebAppInfo(url=APP_URL))]]
+    await update.message.reply_text(
+        f"{title}\\n\\n{description}\\n\\nВсе действия доступны внутри Mini App.",
+        reply_markup=InlineKeyboardMarkup(keyboard)
+    )
+
+async def vip(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await open_app(update, "♛ VIAX VIP", "VIP стоит 2 500 игровых монет. Купи его в разделе VIP-клуба. В VIP входят значок, ежедневный бонус +50 монет и дополнительные возможности.")
+
+async def daily(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await open_app(update, "🎁 Ежедневная награда", "Зайди в раздел VIP-клуба и забери ежедневные 100 монет. VIP-участники дополнительно получают +50 монет.")
+
+async def bonus(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await open_app(update, "🪙 Бонус", "VIP-участникам доступен ежедневный бонус +50 монет. Открой приложение, чтобы забрать его.")
+
+async def profile(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await open_app(update, "👤 Профиль игрока", "В приложении отображаются игровые монеты, количество сыгранных игр, рекорды и статус VIP.")
+
 def run_health():
     health.run(host="0.0.0.0", port=int(os.getenv("PORT", "10000")))
 
@@ -33,6 +52,10 @@ def main():
     app = Application.builder().token(TOKEN).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("games", games))
+    app.add_handler(CommandHandler("vip", vip))
+    app.add_handler(CommandHandler("daily", daily))
+    app.add_handler(CommandHandler("bonus", bonus))
+    app.add_handler(CommandHandler("profile", profile))
     # Python 3.14 no longer creates the main-thread event loop implicitly.
     asyncio.set_event_loop(asyncio.new_event_loop())
     app.run_polling()
