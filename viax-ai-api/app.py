@@ -141,28 +141,29 @@ def normalize_for_moderation(message: str) -> list[str]:
     raw_chunks = re.findall(r"[а-яa-z0-9@#$!]+", raw_text)
     raw_words = ["".join(ch for ch in chunk if ch.isalpha()) for chunk in raw_chunks]
     mapped_text = raw_text.translate(OBFUSCATION_MAP)
-    chunks = re.findall(r"[а-яa-z0-9@#$!]+", mapped_text)
-    words = raw_words + ["".join(ch for ch in chunk if ch.isalpha()) for chunk in chunks]
-    words = [word for word in words if word]
+    mapped_chunks = re.findall(r"[а-яa-z0-9@#$!]+", mapped_text)
+    mapped_words = ["".join(ch for ch in chunk if ch.isalpha()) for chunk in mapped_chunks]
 
-    # Also catch insults typed with spaces or punctuation between letters.
-    joined = []
-    i = 0
-    while i < len(words):
-        if len(words[i]) == 1:
-            run = []
-            while i < len(words) and len(words[i]) == 1 and len(run) < 16:
-                run.append(words[i])
-                i += 1
-            if len(run) >= 4:
-                joined.append("".join(run))
+    def join_spaced_letters(words):
+        result = []
+        i = 0
+        while i < len(words):
+            if len(words[i]) == 1:
+                run = []
+                while i < len(words) and len(words[i]) == 1 and len(run) < 16:
+                    run.append(words[i])
+                    i += 1
+                if len(run) >= 4:
+                    result.append("".join(run))
+                else:
+                    result.extend(run)
             else:
-                joined.extend(run)
-        else:
-            joined.append(words[i])
-            i += 1
-    return joined
+                result.append(words[i])
+                i += 1
+        return result
 
+    # "у.б.л.ю.д.о.к" and "у б л ю д о к" are checked as joined tokens too.
+    return raw_words + mapped_words + join_spaced_letters(raw_words) + join_spaced_letters(mapped_words)
 
 def contains_insult(message: str) -> bool:
     words = normalize_for_moderation(message)
