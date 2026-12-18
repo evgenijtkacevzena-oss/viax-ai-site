@@ -59,12 +59,26 @@ button:active{transform:scale(.97)!important}
 .progress i{box-shadow:0 0 12px #bd8aff}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+
+/* VIAX home polish */
+.live-dot{display:inline-block;width:7px;height:7px;margin:0 7px 1px 0;border-radius:50%;background:#a9f3ff;box-shadow:0 0 12px #73dfff;animation:livePulse 1.8s ease-in-out infinite}
+@keyframes livePulse{50%{opacity:.45;transform:scale(.78);box-shadow:0 0 4px #73dfff}}
+.hero{min-height:218px}
+.hero .eyebrow{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid #ffffff24;border-radius:999px;background:#100b2866;backdrop-filter:blur(8px)}
+.hero-actions .primary{position:relative;overflow:hidden}
+.hero-actions .primary:after{content:"";position:absolute;inset:-80% auto -80% -35%;width:28%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#ffffff55,transparent);animation:buttonShine 5s ease-in-out infinite}
+@keyframes buttonShine{0%,62%{left:-40%}85%,100%{left:130%}}
+.quick button{position:relative;overflow:hidden}
+.quick button:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#ffffff08 50%,transparent 65%);transform:translateX(-100%);transition:transform .55s ease}
+.quick button:hover:after{transform:translateX(100%)}
+@media(max-width:420px){.hero{padding:20px;min-height:205px}.hero h1{font-size:28px}.hero-actions button{padding:11px 12px}}
+@media(prefers-reduced-motion:reduce){.live-dot,.hero-actions .primary:after{animation:none}}
 </style></head>
 <body>
 <header class="top"><div class="logo">VIAX <em>ARCADE</em></div><div class="wallet">🪙 <b id="coins">0</b></div></header>
 <main>
 <section class="page active" id="home">
-<div class="hero"><div class="eyebrow">ТВОЁ ЦИФРОВОЕ ПРОСТРАНСТВО</div><h1>Добро пожаловать<br>в VIAX</h1><p>Игры, ИИ и всё самое важное о проекте — в одном приложении.</p><div class="hero-actions"><button class="primary" data-page="games">🎮 Играть</button><button class="secondary" data-page="ai">✦ Открыть ИИ</button><button class="secondary" data-page="vip">♛ VIP-клуб</button><button class="secondary" id="ownerShortcut" data-page="owner" style="display:none">⚙ OWNER</button></div></div>
+<div class="hero"><div class="eyebrow"><span class="live-dot"></span> VIAX ARCADE · ОБНОВЛЕНО</div><h1>Добро пожаловать<br>в VIAX</h1><p>Игры, ИИ и всё самое важное о проекте — в одном приложении.</p><div class="hero-actions"><button class="primary" data-page="games">🎮 Играть</button><button class="secondary" data-page="ai">✦ Открыть ИИ</button><button class="secondary" data-page="vip">♛ VIP-клуб</button><button class="secondary" id="ownerShortcut" data-page="owner" style="display:none">⚙ OWNER</button></div></div>
 <div class="stats"><div class="stat"><b id="played">0</b><small>Сыграно игр</small></div><div class="stat"><b id="best">0</b><small>Рекорд</small></div><div class="stat"><b id="coinsStat">0</b><small>Монеты</small></div></div>
 <div class="section-title"><h2>Продолжим?</h2><span class="muted">Твой выбор</span></div><div class="quick"><button data-page="games">🎲<b>Игровой зал</b><small>Большая коллекция игр</small></button><button data-page="ai">✦<b>VIAX AI</b><small>Твой ИИ-помощник</small></button><button data-page="about">♛<b>О проекте</b><small>О сайте и приложении</small></button><button data-page="bot">🤖<b>О боте</b><small>Команды и переходники</small></button></div>
 <div class="section-title"><h2>Игра дня</h2><span class="muted">Рекомендуем</span></div><button class="game-card" style="width:100%;text-align:left" data-game="2048"><span class="game-icon">🔢</span><b>2048 — собери число</b><small>Объединяй плитки, планируй ходы и побей рекорд.</small><span class="tag">ГОЛОВОЛОМКА</span></button>
