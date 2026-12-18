@@ -135,15 +135,17 @@ def community_identity(init_data: str):
         return user_id, "Игрок"
 
 def normalize_for_moderation(message: str) -> list[str]:
-    text = message.lower().replace("ё", "е").translate(OBFUSCATION_MAP)
-    # Keep word boundaries, but remove punctuation/symbols inside a word:
-    # "ублюд@к", "у.б.л.ю.д.о.к" -> "ублюдак".
-    chunks = re.findall(r"[а-яa-z0-9@#$!]+", text)
-    words = ["".join(ch for ch in chunk if ch.isalpha()) for chunk in chunks]
+    raw_text = message.lower().replace("ё", "е")
+    # Keep original Latin words for English profanity checks, and also create
+    # a homoglyph/leetspeak-normalized version for disguised Cyrillic insults.
+    raw_chunks = re.findall(r"[а-яa-z0-9@#$!]+", raw_text)
+    raw_words = ["".join(ch for ch in chunk if ch.isalpha()) for chunk in raw_chunks]
+    mapped_text = raw_text.translate(OBFUSCATION_MAP)
+    chunks = re.findall(r"[а-яa-z0-9@#$!]+", mapped_text)
+    words = raw_words + ["".join(ch for ch in chunk if ch.isalpha()) for chunk in chunks]
     words = [word for word in words if word]
 
-    # Also catch insults typed with spaces between every letter:
-    # join only short runs of single-letter tokens to avoid merging normal phrases.
+    # Also catch insults typed with spaces or punctuation between letters.
     joined = []
     i = 0
     while i < len(words):
