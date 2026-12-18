@@ -172,9 +172,55 @@ def normalize_for_moderation(message: str) -> list[str]:
                 i += 1
     return results
 
+def _edit_distance_at_most_one(a: str, b: str) -> bool:
+    """True only when two strings differ by at most one insertion/deletion/substitution."""
+    if abs(len(a) - len(b)) > 1:
+        return False
+    i = j = differences = 0
+    while i < len(a) and j < len(b):
+        if a[i] == b[j]:
+            i += 1
+            j += 1
+            continue
+        differences += 1
+        if differences > 1:
+            return False
+        if len(a) > len(b):
+            i += 1
+        elif len(b) > len(a):
+            j += 1
+        else:
+            i += 1
+            j += 1
+    if i < len(a) or j < len(b):
+        differences += 1
+    return differences <= 1
+
 def contains_insult(message: str) -> bool:
     words = normalize_for_moderation(message)
-    return any(root in word for word in words for root in BANNED_ROOTS)
+    if any(root in word for word in words for root in BANNED_ROOTS):
+        return True
+
+    # Fuzzy matching is deliberately limited to visibly disguised tokens.
+    # This catches e.g. "с_ка" or "щук@" without muting ordinary words
+    # such as "щука" when they are written normally.
+    raw = message.lower().replace("ё", "е")
+    for token in re.findall(r"[^\\s]+", raw):
+        normalized = token.translate(OBFUSCATION_MAP)
+        letters = "".join(ch for ch in normalized if ch.isalpha())
+        has_disguise = (
+            any(not ch.isalnum() for ch in token)
+            or any(ch.isdigit() for ch in token)
+            or (any("a" <= ch <= "z" for ch in token)
+                and any("а" <= ch <= "я" for ch in token))
+        )
+        if not has_disguise or len(letters) < 3:
+            continue
+        for root in BANNED_ROOTS:
+            # Short roots are exact-match only to avoid false positives.
+            if len(root) >= 4 and _edit_distance_at_most_one(letters, root):
+                return True
+    return False
 
 @app.get("/community/messages")
 async def community_get(init_data: str = Header(default="", alias="X-Telegram-Init-Data")):
