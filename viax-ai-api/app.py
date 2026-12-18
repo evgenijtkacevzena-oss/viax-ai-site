@@ -96,6 +96,24 @@ def verify_init_data(init_data: str) -> int:
         raise HTTPException(401, "Не удалось подтвердить Telegram-пользователя. Открой Mini App из бота.")
 
 
+@app.get("/auth/me")
+async def auth_me(init_data: str = Header(default="", alias="X-Telegram-Init-Data")):
+    user_id = verify_init_data(init_data)
+    try:
+        pairs = dict(parse_qsl(init_data, keep_blank_values=True, strict_parsing=True))
+        user = json.loads(pairs["user"])
+    except Exception:
+        raise HTTPException(401, "Не удалось прочитать профиль Telegram.")
+    return {
+        "id": str(user_id),
+        "first_name": str(user.get("first_name", ""))[:64],
+        "last_name": str(user.get("last_name", ""))[:64],
+        "username": str(user.get("username", ""))[:64],
+        "is_owner": user_id == 8032990245,
+        "verified": True,
+    }
+
+
 community_messages = deque(maxlen=200)
 community_rate = defaultdict(deque)
 community_mutes = {}  # user_id -> Unix timestamp when chat mute expires
