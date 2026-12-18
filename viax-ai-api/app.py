@@ -134,9 +134,36 @@ def community_identity(init_data: str):
     except Exception:
         return user_id, "Игрок"
 
+def normalize_for_moderation(message: str) -> list[str]:
+    text = message.lower().replace("ё", "е").translate(OBFUSCATION_MAP)
+    # Keep word boundaries, but remove punctuation/symbols inside a word:
+    # "ублюд@к", "у.б.л.ю.д.о.к" -> "ублюдак".
+    chunks = re.findall(r"[а-яa-z0-9@#$!]+", text)
+    words = ["".join(ch for ch in chunk if ch.isalpha()) for chunk in chunks]
+    words = [word for word in words if word]
+
+    # Also catch insults typed with spaces between every letter:
+    # join only short runs of single-letter tokens to avoid merging normal phrases.
+    joined = []
+    i = 0
+    while i < len(words):
+        if len(words[i]) == 1:
+            run = []
+            while i < len(words) and len(words[i]) == 1 and len(run) < 16:
+                run.append(words[i])
+                i += 1
+            if len(run) >= 4:
+                joined.append("".join(run))
+            else:
+                joined.extend(run)
+        else:
+            joined.append(words[i])
+            i += 1
+    return joined
+
+
 def contains_insult(message: str) -> bool:
-    normalized = "".join(ch for ch in message.lower().replace("ё", "е") if ch.isalpha() or ch.isspace())
-    words = normalized.split()
+    words = normalize_for_moderation(message)
     return any(word.startswith(root) for word in words for root in BANNED_ROOTS)
 
 @app.get("/community/messages")
