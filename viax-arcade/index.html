@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VIAX ARCADE</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:20px;background:#0b0b16;color:#fff;font:16px system-ui;background-image:radial-gradient(ellipse at top,#38205c,#0b0b16 60%)}header{display:flex;justify-content:space-between;align-items:center}h1{font-size:26px}h1 span{color:#c4a5fd}.coins,.hero,.game,#play{background:#1b1930;border:1px solid #42305e;border-radius:18px;padding:14px}.hero{margin:20px 0;background:linear-gradient(120deg,#5427a3,#9b36b8)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.game{color:white;text-align:left;min-height:110px;font-size:16px}.game b{display:block;margin-top:8px}.game small{color:#bbb}.emoji{font-size:28px}button{cursor:pointer}#play{display:none;margin-top:16px}.action{background:linear-gradient(100deg,#8b5cf6,#d946ef);color:white;border:0;border-radius:12px;padding:13px;font-weight:bold}.back{margin-bottom:12px;background:#302744;color:white;border:0;padding:10px;border-radius:10px}
+</style></head><body>
+<header><h1>VIAX <span>ARCADE</span></h1><div class="coins">🪙 <b id="coins">0</b></div></header>
+<div class="hero"><b>Добро пожаловать в аркаду!</b><p>Играй, набирай монеты и побивай рекорды.</p></div>
+<section id="home"><h3>Выбери игру</h3><div class="grid" id="games"></div><p><button class="action" onclick="bonus()">🎁 Ежедневный бонус +25</button></p></section>
+<section id="play"><button class="back" onclick="closeGame()">← Назад</button><h2 id="title"></h2><div id="area"></div></section>
+<script>
+const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();let coins=+(localStorage.viaxCoins||0);const upd=()=>{document.querySelector('#coins').textContent=coins;localStorage.viaxCoins=coins};upd();
+const games=[['⚡','Быстрый тап','Нажимай 10 секунд',0],['🧠','Угадай число','Число от 1 до 20',1],['✊','Камень-ножницы-бумага','Против компьютера',2],['🎯','Попади в цель','Нажми 5 раз',3],['🔢','Память цифр','Запомни последовательность',4],['🎲','Удачный кубик','Брось кубик',5],['🟣','Цветовая реакция','Проверь реакцию',6],['➕','Быстрый счёт','Реши пример',7]];
+document.querySelector('#games').innerHTML=games.map((g,i)=>'<button class="game" onclick="start('+i+')"><span class="emoji">'+g[0]+'</span><b>'+g[1]+'</b><small>'+g[2]+'</small></button>').join('');
+function win(n){coins+=n;upd();alert('Получено монет: '+n)}
+function bonus(){let d=new Date().toDateString();if(localStorage.bonus===d)return alert('Бонус уже получен сегодня');localStorage.bonus=d;win(25)}
+function closeGame(){document.querySelector('#play').style.display='none';document.querySelector('#home').style.display='block'}
+let timer;
+function start(i){clearInterval(timer);home.style.display='none';play.style.display='block';title.textContent=games[i][1];let a=area;a.innerHTML='';
+if(i===0){let n=0,t=10;a.innerHTML='<h2 id="n">0</h2><p id="t">10 секунд</p><button class="action" id="tap">ЖМИ!</button>';tap.onclick=()=>n++;timer=setInterval(()=>{t--;document.querySelector('#t').textContent=t+' секунд';if(t<=0){clearInterval(timer);a.insertAdjacentHTML('beforeend','<p>Результат: '+n+'</p><button class="action" onclick="win('+Math.max(1,n)+');closeGame()">Забрать награду</button>')}},1000);let u=setInterval(()=>{if(document.querySelector('#n'))document.querySelector('#n').textContent=n;else clearInterval(u)},100)}
+if(i===1){let n=1+Math.floor(Math.random()*20);a.innerHTML='<p>Угадай число от 1 до 20</p><input id="v" type="number"><button class="action" onclick="let x=+v.value;if(x==='+n+'){win(8);closeGame()}else alert(x<'+n+'?"Больше":"Меньше")">Проверить</button>'}
+if(i===2){a.innerHTML=['Камень','Ножницы','Бумага'].map((x,k)=>'<button class="action" onclick="let c=Math.floor(Math.random()*3);alert(c==='+k+'?"Ничья":('+k+'-c+3)%3===2?"Победа!": "Проигрыш");if(('+k+'-c+3)%3===2){win(5);closeGame()}">'+x+'</button>').join(' ')}
+if(i===3){let n=0;a.innerHTML='<button class="action" id="target">🎯</button><p id="progress">0 / 5</p>';target.onclick=()=>{progress.textContent=++n+' / 5';if(n===5){win(10);closeGame()}}}
+if(i===4){let s=Array.from({length:4},()=>Math.floor(Math.random()*10)).join('');a.innerHTML='<h2>'+s+'</h2><p>Запомни, затем введи цифры</p><input id="v"><button class="action" onclick="if(v.value==='+s+'){win(10);closeGame()}else alert(\'Не совпало\')">Проверить</button>';setTimeout(()=>{let h=a.querySelector('h2');if(h)h.textContent='? ? ? ?'},2500)}
+if(i===5){a.innerHTML='<button class="action" onclick="let n=1+Math.floor(Math.random()*6);if(confirm(\'Выпало: \'+n+\'. Получить монеты?\')){win(n);closeGame()}">Бросить кубик</button>'}
+if(i===6){a.innerHTML='<p>Подожди, пока кнопка станет активной</p><button class="action" id="r" disabled>ЖДИ...</button>';let delay=1000+Math.random()*3000;timer=setTimeout(()=>{let b=document.querySelector('#r');if(!b)return;b.disabled=false;b.textContent='ЖМИ';let t=Date.now();b.onclick=()=>{alert('Реакция: '+(Date.now()-t)+' мс');win(10);closeGame()}},delay)}
+if(i===7){let x=2+Math.floor(Math.random()*9),y=2+Math.floor(Math.random()*9);a.innerHTML='<h2>'+x+' × '+y+' = ?</h2><input id="v" type="number"><button class="action" onclick="if(+v.value==='+x*y+'){win(8);closeGame()}else alert(\'Попробуй ещё раз\')">Ответить</button>'}
+}
+</script></body></html>
