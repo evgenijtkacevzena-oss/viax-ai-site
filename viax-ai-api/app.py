@@ -266,9 +266,11 @@ class _ChannelPostParser(HTMLParser):
                 self.text_depth = self.depth
             if "tgme_widget_message_photo_wrap" in classes:
                 style = attrs.get("style", "")
-                match = re.search(r"background-image\s*:\s*url\(['\\"]?(https://[^)'\\"]+)", style, re.IGNORECASE)
+                match = re.search(r"background-image\s*:\s*url\(([^)]+)\)", style, re.IGNORECASE)
                 if match:
-                    self.current["photos"].append(match.group(1))
+                    photo = match.group(1).strip(" '\"")
+                    if photo.startswith("https://"):
+                        self.current["photos"].append(photo)
         elif tag == "img" and attrs.get("src"):
             src = attrs["src"].strip()
             if src.startswith("https://") and ("telegram" in src or "telesco" in src):
