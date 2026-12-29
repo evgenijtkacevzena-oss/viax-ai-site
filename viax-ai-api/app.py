@@ -269,7 +269,7 @@ class _ChannelPostParser(HTMLParser):
         elif tag == "a" and "tgme_widget_message_date" in classes and attrs.get("href"):
             self.current["url"] = attrs["href"]
         elif tag == "br" and self.text_depth is not None:
-            self.parts.append("\\n")
+            self.parts.append("\n")
 
     def handle_data(self, data):
         if self.current is not None and self.text_depth is not None:
@@ -282,7 +282,7 @@ class _ChannelPostParser(HTMLParser):
             self.text_depth = None
         self.depth -= 1
         if self.depth <= 0:
-            self.current["text"] = re.sub(r"\\s+", " ", unescape("".join(self.parts))).strip()
+            self.current["text"] = re.sub(r"\s+", " ", unescape("".join(self.parts))).strip()
             self.posts.append(self.current)
             self.current = None
             self.text_depth = None
@@ -290,7 +290,7 @@ class _ChannelPostParser(HTMLParser):
 
 
 _channel_news_cache = {"at": 0.0, "posts": []}
-_CHANNEL_NEWS_MATCH = re.compile(r"(?:\\bviax\\b|\\bviax[\\s_-]*(?:ai|arcade)\\b|виакс(?:[\\s_-]*(?:ии|ai))?)", re.IGNORECASE)
+_CHANNEL_NEWS_MATCH = re.compile(r"(?:\bviax\b|\bviax[\s_-]*(?:ai|arcade)\b|виакс(?:[\s_-]*(?:ии|ai))?)", re.IGNORECASE)
 
 
 def _fetch_viax_channel_news():
@@ -304,7 +304,7 @@ def _fetch_viax_channel_news():
     parser.feed(page)
     posts = []
     for item in parser.posts:
-        text = re.sub(r"\\s+", " ", item.get("text", "")).strip()
+        text = re.sub(r"\s+", " ", item.get("text", "")).strip()
         if not text or not _CHANNEL_NEWS_MATCH.search(text):
             continue
         post_id = item.get("post_id", "")
