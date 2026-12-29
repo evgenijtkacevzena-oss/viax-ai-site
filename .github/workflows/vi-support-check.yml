@@ -29,6 +29,6 @@ jobs:
         working-directory: viax-ai-api
         run: python -c "from app import app; print('routes:', len(app.routes))"
       - name: Check Mini App JavaScript
-        run: node --check app/support.js
+        run: node --check app/support.js && node --check app/profile.js
       - name: Check Mini App script reference
-        run: grep -q 'src="support.js"' app/index.html
+        run: grep -q 'src="support.js"' app/index.html && grep -q 'src="profile.js"' app/index.html
