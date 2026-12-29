@@ -39,7 +39,7 @@ function render(){
  $('#vpAchievementCount').textContent=count+' / '+achievements.length+' открыто';
 }
 function activate(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.bottom .nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));if(id==='profile')render()}
-nav.addEventListener('click',()=>activate('profile'));
+nav.addEventListener('click',()=>{if($('#play')?.classList.contains('active'))$('#back')?.click();activate('profile')});
 page.addEventListener('click',e=>{const button=e.target.closest('[data-profile-page]');if(!button)return;const target=bottom.querySelector('.nav[data-page="'+button.dataset.profilePage+'"]');if(target)target.click()});
 window.addEventListener('storage',render);
 const CHAT_API='https://viax-ai-mini-api.onrender.com/community/messages';
