@@ -42,4 +42,30 @@ function activate(id){document.querySelectorAll('.page').forEach(p=>p.classList.
 nav.addEventListener('click',()=>activate('profile'));
 page.addEventListener('click',e=>{const button=e.target.closest('[data-profile-page]');if(!button)return;const target=bottom.querySelector('.nav[data-page="'+button.dataset.profilePage+'"]');if(target)target.click()});
 window.addEventListener('storage',render);
+const CHAT_API='https://viax-ai-mini-api.onrender.com/community/messages';
+async function refreshCommunity(){
+ const box=$('#communityMessages'),count=$('#communityCount'),status=$('#communityStatus');
+ if(!box||!count||!document.querySelector('#community.active')||document.visibilityState==='hidden')return;
+ const initData=tg?.initData||'';
+ if(!initData)return;
+ try{
+  const response=await fetch(CHAT_API,{headers:{'X-Telegram-Init-Data':initData},cache:'no-store'});
+  if(!response.ok)throw new Error('Чат временно недоступен');
+  const data=await response.json(),messages=Array.isArray(data.messages)?data.messages:[];
+  box.replaceChildren();
+  messages.forEach(message=>{
+   const bubble=document.createElement('div');
+   bubble.className='bubble '+(String(message.user_id)===String(user.id||'')?'user':'bot');
+   const name=document.createElement('b');name.textContent=(message.name||'Игрок')+' · ';
+   const text=document.createElement('span');text.textContent=message.message||'';
+   bubble.append(name,text);box.append(bubble);
+  });
+  if(!messages.length){const empty=document.createElement('div');empty.className='bubble bot';empty.textContent='Пока тихо. Напиши первым!';box.append(empty)}
+  count.textContent=messages.length+' сообщений';
+  box.scrollTop=box.scrollHeight;
+ }catch(error){if(status)status.textContent=error.message+' — попробуй обновить чат позже.'}
+}
+const chatTimer=setInterval(refreshCommunity,6000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshCommunity()});
+window.addEventListener('pagehide',()=>clearInterval(chatTimer));
 })();
