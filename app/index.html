@@ -213,4 +213,4 @@ function bindOwnerControls(){if(!isOwner)return;$('#ownerShortcut').style.displa
 (async()=>{try{const initData=tg?.initData||'';if(!initData)return;const response=await fetch('https://viax-ai-mini-api.onrender.com/auth/me',{headers:{'X-Telegram-Init-Data':initData}});if(!response.ok)return;const profile=await response.json();if(profile.verified&&profile.is_owner&&String(profile.id)===OWNER_ID){isOwner=true;refreshVip();bindOwnerControls();}}catch{} })();
 renderMissions();save();
 })();
-</script></body></html>
+</script><script src="support.js" defer></script></body></html>
