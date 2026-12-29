@@ -5,6 +5,9 @@ import re
 import hmac
 import json
 import hashlib
+from html.parser import HTMLParser
+from html import unescape
+from urllib.request import Request, urlopen
 from urllib.parse import parse_qsl
 from collections import defaultdict, deque
 
@@ -234,6 +237,103 @@ async def community_send(payload: CommunityRequest):
     item = {"user_id": user_id, "name": name, "message": message[:300], "time": int(now)}
     community_messages.append(item)
     return {"ok": True, "message": item}
+
+
+# Public VIAX channel news: only posts that explicitly mention the project.
+class _ChannelPostParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.posts = []
+        self.current = None
+        self.depth = 0
+        self.text_depth = None
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = set((attrs.get("class") or "").split())
+        if tag == "div" and "tgme_widget_message" in classes and attrs.get("data-post"):
+            self.current = {"post_id": attrs["data-post"], "date": "", "url": "", "text": ""}
+            self.depth = 1
+            self.text_depth = None
+            self.parts = []
+            return
+        if self.current is None:
+            return
+        if tag == "div":
+            self.depth += 1
+            if "tgme_widget_message_text" in classes:
+                self.text_depth = self.depth
+        elif tag == "time" and attrs.get("datetime"):
+            self.current["date"] = attrs["datetime"]
+        elif tag == "a" and "tgme_widget_message_date" in classes and attrs.get("href"):
+            self.current["url"] = attrs["href"]
+        elif tag == "br" and self.text_depth is not None:
+            self.parts.append("\\n")
+
+    def handle_data(self, data):
+        if self.current is not None and self.text_depth is not None:
+            self.parts.append(data)
+
+    def handle_endtag(self, tag):
+        if self.current is None or tag != "div":
+            return
+        if self.text_depth == self.depth:
+            self.text_depth = None
+        self.depth -= 1
+        if self.depth <= 0:
+            self.current["text"] = re.sub(r"\\s+", " ", unescape("".join(self.parts))).strip()
+            self.posts.append(self.current)
+            self.current = None
+            self.text_depth = None
+            self.parts = []
+
+
+_channel_news_cache = {"at": 0.0, "posts": []}
+_CHANNEL_NEWS_MATCH = re.compile(r"(?:\\bviax\\b|\\bviax[\\s_-]*(?:ai|arcade)\\b|виакс(?:[\\s_-]*(?:ии|ai))?)", re.IGNORECASE)
+
+
+def _fetch_viax_channel_news():
+    request = Request(
+        "https://t.me/s/axeevyax",
+        headers={"User-Agent": "Mozilla/5.0 (compatible; VIAXNews/1.0)"}
+    )
+    with urlopen(request, timeout=8) as response:
+        page = response.read(2_000_000).decode("utf-8", errors="replace")
+    parser = _ChannelPostParser()
+    parser.feed(page)
+    posts = []
+    for item in parser.posts:
+        text = re.sub(r"\\s+", " ", item.get("text", "")).strip()
+        if not text or not _CHANNEL_NEWS_MATCH.search(text):
+            continue
+        post_id = item.get("post_id", "")
+        url = item.get("url") or (f"https://t.me/{post_id}" if post_id else "https://t.me/axeevyax")
+        posts.append({
+            "id": post_id,
+            "date": item.get("date", ""),
+            "text": text[:1800],
+            "url": url,
+        })
+    posts.sort(key=lambda post: post.get("date", ""), reverse=True)
+    return posts[:40]
+
+
+@app.get("/news")
+async def viax_news():
+    now = time.time()
+    if now - _channel_news_cache["at"] < 60:
+        return {"source": "https://t.me/axeevyax", "posts": _channel_news_cache["posts"], "checked_at": int(_channel_news_cache["at"])}
+    try:
+        posts = await asyncio.wait_for(asyncio.to_thread(_fetch_viax_channel_news), timeout=10)
+        _channel_news_cache.update({"at": now, "posts": posts})
+        return {"source": "https://t.me/axeevyax", "posts": posts, "checked_at": int(now)}
+    except Exception:
+        if _channel_news_cache["at"]:
+            return {"source": "https://t.me/axeevyax", "posts": _channel_news_cache["posts"], "checked_at": int(_channel_news_cache["at"]), "stale": True}
+        raise HTTPException(503, "Лента канала временно недоступна. Открой канал VIAX напрямую.")
+
+
 
 @app.get("/")
 async def health():
