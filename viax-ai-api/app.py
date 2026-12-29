@@ -324,6 +324,7 @@ def _fetch_viax_channel_news():
             "date": item.get("date", ""),
             "text": text[:1800],
             "url": url,
+            "photos": item.get("photos", [])[:10],
         })
     posts.sort(key=lambda post: post.get("date", ""), reverse=True)
     return posts[:40]
