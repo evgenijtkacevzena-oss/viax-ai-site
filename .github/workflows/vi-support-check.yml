@@ -1,0 +1,47 @@
+name: VIAX support branch checks
+
+on:
+  push:
+    branches:
+      - feature/owner-support-panel
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install API dependencies
+        working-directory: viax-ai-api
+        run: python -m pip install -r requirements.txt
+      - name: Compile API modules
+        working-directory: viax-ai-api
+        run: python -m compileall -q app.py support_api.py ../tests/test_support_api.py
+      - name: Import FastAPI application
+        working-directory: viax-ai-api
+        run: python -c "from app import app; print('routes:', len(app.routes))"
+      - name: Test support authorization and ticket isolation
+        working-directory: viax-ai-api
+        run: PYTHONPATH=. python -m unittest discover -s ../tests -v
+      - name: Check Mini App JavaScript
+        run: node --check app/support.js && node --check app/profile.js
+      - name: Check inline Mini App JavaScript
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path('app/index.html').read_text(encoding='utf-8')
+          scripts = [body for attrs, body in re.findall(r'<script([^>]*)>(.*?)</script>', html, re.S) if not re.search(r'\bsrc=', attrs) and body.strip()]
+          Path('/tmp/viax-inline.js').write_text('\n'.join(scripts), encoding='utf-8')
+          PY
+          node --check /tmp/viax-inline.js
+      - name: Check Mini App script reference
+        run: grep -q 'src="support.js"' app/index.html && grep -q 'src="profile.js"' app/index.html && grep -q 'id="community"' app/index.html && grep -q 'id="vip"' app/index.html

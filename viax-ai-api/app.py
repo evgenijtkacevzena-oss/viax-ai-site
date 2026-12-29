@@ -14,6 +14,7 @@ from fastapi.responses import JSONResponse
 from starlette.middleware.gzip import GZipMiddleware
 from pydantic import BaseModel, Field
 from groq import AsyncGroq
+from support_api import build_support_router
 
 BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 GROQ_KEY = os.getenv("GROQ_API_KEY", "").strip()
@@ -99,6 +100,8 @@ def verify_init_data(init_data: str) -> int:
     except Exception:
         raise HTTPException(401, "Не удалось подтвердить Telegram-пользователя. Открой Mini App из бота.")
 
+
+app.include_router(build_support_router(verify_init_data))
 
 @app.get("/auth/me")
 async def auth_me(init_data: str = Header(default="", alias="X-Telegram-Init-Data")):
