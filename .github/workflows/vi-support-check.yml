@@ -39,8 +39,8 @@ jobs:
           import re
           from pathlib import Path
           html = Path('app/index.html').read_text(encoding='utf-8')
-          scripts = [body for attrs, body in re.findall(r'<script([^>]*)>(.*?)</script>', html, re.S) if not re.search(r'\\bsrc=', attrs) and body.strip()]
-          Path('/tmp/viax-inline.js').write_text('\\n'.join(scripts), encoding='utf-8')
+          scripts = [body for attrs, body in re.findall(r'<script([^>]*)>(.*?)</script>', html, re.S) if not re.search(r'\bsrc=', attrs) and body.strip()]
+          Path('/tmp/viax-inline.js').write_text('\n'.join(scripts), encoding='utf-8')
           PY
           node --check /tmp/viax-inline.js
       - name: Check Mini App script reference
