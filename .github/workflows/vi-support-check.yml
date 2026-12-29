@@ -24,10 +24,13 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Compile API modules
         working-directory: viax-ai-api
-        run: python -m compileall -q app.py support_api.py
+        run: python -m compileall -q app.py support_api.py ../tests/test_support_api.py
       - name: Import FastAPI application
         working-directory: viax-ai-api
         run: python -c "from app import app; print('routes:', len(app.routes))"
+      - name: Test support authorization and ticket isolation
+        working-directory: viax-ai-api
+        run: PYTHONPATH=. python -m unittest discover -s ../tests -v
       - name: Check Mini App JavaScript
         run: node --check app/support.js && node --check app/profile.js
       - name: Check Mini App script reference
