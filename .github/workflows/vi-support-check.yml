@@ -33,5 +33,15 @@ jobs:
         run: PYTHONPATH=. python -m unittest discover -s ../tests -v
       - name: Check Mini App JavaScript
         run: node --check app/support.js && node --check app/profile.js
+      - name: Check inline Mini App JavaScript
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path('app/index.html').read_text(encoding='utf-8')
+          scripts = [body for attrs, body in re.findall(r'<script([^>]*)>(.*?)</script>', html, re.S) if not re.search(r'\\bsrc=', attrs) and body.strip()]
+          Path('/tmp/viax-inline.js').write_text('\\n'.join(scripts), encoding='utf-8')
+          PY
+          node --check /tmp/viax-inline.js
       - name: Check Mini App script reference
-        run: grep -q 'src="support.js"' app/index.html && grep -q 'src="profile.js"' app/index.html
+        run: grep -q 'src="support.js"' app/index.html && grep -q 'src="profile.js"' app/index.html && grep -q 'id="community"' app/index.html && grep -q 'id="vip"' app/index.html
