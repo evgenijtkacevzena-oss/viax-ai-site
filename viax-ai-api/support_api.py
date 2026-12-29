@@ -34,6 +34,7 @@ def _get_pool():
     if _pool is None:
         with _pool_lock:
             if _pool is None:
+                candidate = None
                 try:
                     candidate = ConnectionPool(
                         conninfo=DATABASE_URL,
