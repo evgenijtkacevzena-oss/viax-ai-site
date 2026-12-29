@@ -266,7 +266,7 @@ class _ChannelPostParser(HTMLParser):
                 self.text_depth = self.depth
             if "tgme_widget_message_photo_wrap" in classes:
                 style = attrs.get("style", "")
-                match = re.search(r"background-image\\s*:\\s*url\\(['\\\"]?(https://[^)'\\\"]+)", style, re.IGNORECASE)
+                match = re.search(r"background-image\s*:\s*url\(['\\"]?(https://[^)'\\"]+)", style, re.IGNORECASE)
                 if match:
                     self.current["photos"].append(match.group(1))
         elif tag == "img" and attrs.get("src"):
@@ -278,7 +278,7 @@ class _ChannelPostParser(HTMLParser):
         elif tag == "a" and "tgme_widget_message_date" in classes and attrs.get("href"):
             self.current["url"] = attrs["href"]
         elif tag == "br" and self.text_depth is not None:
-            self.parts.append("\\n")
+            self.parts.append("\n")
 
     def handle_data(self, data):
         if self.current is not None and self.text_depth is not None:
@@ -291,7 +291,7 @@ class _ChannelPostParser(HTMLParser):
             self.text_depth = None
         self.depth -= 1
         if self.depth <= 0:
-            self.current["text"] = re.sub(r"\\s+", " ", unescape("".join(self.parts))).strip()
+            self.current["text"] = re.sub(r"\s+", " ", unescape("".join(self.parts))).strip()
             self.current["photos"] = list(dict.fromkeys(self.current["photos"]))
             self.posts.append(self.current)
             self.current = None
